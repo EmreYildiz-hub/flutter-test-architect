@@ -38,6 +38,12 @@ jobs:
             exit 1
           fi
       - run: npm test
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Pub get for the samples
+        run: for d in samples/*/; do (cd "$d" && flutter pub get); done
       - run: xvfb-run -a npx vscode-test
       - run: npm run package
       - name: Release notes from CHANGELOG
