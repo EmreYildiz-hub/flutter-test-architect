@@ -2,7 +2,7 @@
   "name": "flutter-test-architect",
   "displayName": "Flutter Test Architect",
   "description": "%extension.description%",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "EmreY",
   "license": "MIT",
   "icon": "media/icon.png",
