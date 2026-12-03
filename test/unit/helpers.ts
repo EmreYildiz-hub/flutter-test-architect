@@ -15,7 +15,7 @@ export function loadOutline(sample: Sample): ProjectOutline {
 }
 
 export function loadMap(sample: Sample, tests: readonly TestFile[] = [], devPackages: readonly string[] = []): ProjectMap {
-  let pubspecText = readFileSync(join(fixtures, `${sample}.pubspec.yaml`), 'utf8');
+  let pubspecText = readFileSync(join(fixtures, `${sample}.pubspec.yaml`), 'utf8').replace(/\r\n/g, '\n');
   for (const p of devPackages) {
     pubspecText = pubspecText.replace('dev_dependencies:\n', `dev_dependencies:\n  ${p}: any\n`);
   }
