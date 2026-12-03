@@ -1,0 +1,94 @@
+name: Release
+
+# Push a version tag (e.g. `git tag v1.0.1 && git push origin v1.0.1`) to:
+#   1. test and package the extension,
+#   2. create a GitHub Release with the .vsix and the CHANGELOG notes,
+#   3. publish to the VS Code Marketplace with Trusted Publishing (no token),
+#      once the repository variable MARKETPLACE_TRUSTED_PUBLISHING is "true".
+
+on:
+  push:
+    tags: ['v*.*.*']
+  # Started by the Prepare release workflow (and DevOrbit) with --ref vX.Y.Z.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Test and package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Tag matches package.json version
+        run: |
+          if [[ "$GITHUB_REF_TYPE" != "tag" ]]; then
+            echo "::error::Run this workflow on a version tag (vX.Y.Z), not on a branch"
+            exit 1
+          fi
+          VERSION=$(node -p "require('./package.json').version")
+          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $VERSION"
+            exit 1
+          fi
+      - run: npm test
+      - run: xvfb-run -a npx vscode-test
+      - run: npm run package
+      - name: Release notes from CHANGELOG
+        run: |
+          VERSION=${GITHUB_REF_NAME#v}
+          awk -v v="$VERSION" '
+            $0 ~ "^## \\[" v "\\]" {found=1; next}
+            found && /^## \[/ {exit}
+            found {print}
+          ' CHANGELOG.md > release-notes.md
+          test -s release-notes.md || echo "See CHANGELOG.md" > release-notes.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: |
+            *.vsix
+            release-notes.md
+
+  github-release:
+    name: GitHub Release
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" *.vsix \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Flutter Test Architect ${GITHUB_REF_NAME#v}" \
+            --notes-file release-notes.md
+
+  marketplace:
+    name: VS Code Marketplace
+    needs: package
+    if: vars.MARKETPLACE_TRUSTED_PUBLISHING == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Publish with Trusted Publishing
+        run: npx --yes @vscode/vsce publish --oidc --packagePath *.vsix --skip-duplicate

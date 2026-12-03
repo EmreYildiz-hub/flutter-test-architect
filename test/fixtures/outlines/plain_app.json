@@ -1,0 +1,1223 @@
+{
+ "version": 1,
+ "files": [
+  {
+   "path": "lib/main.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "package:flutter/material.dart",
+     "prefix": null
+    },
+    {
+     "uri": "screens/home_screen.dart",
+     "prefix": null
+    },
+    {
+     "uri": "screens/settings_screen.dart",
+     "prefix": null
+    }
+   ],
+   "parts": [],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "WeatherApp",
+     "line": 8,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": "StatelessWidget",
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": true,
+       "params": [
+        {
+         "name": "key",
+         "type": "",
+         "isNamed": true,
+         "isRequired": false,
+         "isFieldFormal": false,
+         "isSuperFormal": true,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 234,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      }
+     ],
+     "fields": [],
+     "methods": [
+      {
+       "name": "build",
+       "returnType": "Widget",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [
+        "override"
+       ],
+       "params": [
+        {
+         "name": "context",
+         "type": "BuildContext",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "body": {
+        "offset": 286,
+        "calls": [],
+        "localCalls": [
+         "MaterialApp"
+        ],
+        "emits": [],
+        "returns": [
+         "MaterialApp(title: 'Weather', initialRoute: '/', routes: {'/' : (context) => const HomeScreen(), '/settings' : (context) => const SettingsScreen()})"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [
+         "/",
+         "/settings"
+        ],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": [
+         "MaterialApp",
+         "HomeScreen",
+         "SettingsScreen"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [],
+   "variables": [],
+   "functions": [
+    {
+     "name": "main",
+     "line": 6,
+     "returnType": "void",
+     "annotations": [],
+     "params": []
+    }
+   ],
+   "routes": [
+    {
+     "kind": "named",
+     "line": 17,
+     "path": "/",
+     "name": null,
+     "widgets": [
+      "HomeScreen"
+     ]
+    },
+    {
+     "kind": "named",
+     "line": 18,
+     "path": "/settings",
+     "name": null,
+     "widgets": [
+      "SettingsScreen"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "lib/models/weather.dart",
+   "diagnostics": 0,
+   "imports": [],
+   "parts": [],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "Weather",
+     "line": 3,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": null,
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": true,
+       "params": [
+        {
+         "name": "city",
+         "type": "",
+         "isNamed": true,
+         "isRequired": true,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        },
+        {
+         "name": "temperature",
+         "type": "",
+         "isNamed": true,
+         "isRequired": true,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        },
+        {
+         "name": "condition",
+         "type": "",
+         "isNamed": true,
+         "isRequired": true,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        },
+        {
+         "name": "updatedAt",
+         "type": "",
+         "isNamed": true,
+         "isRequired": true,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 178,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      },
+      {
+       "name": "fromJson",
+       "isFactory": true,
+       "isConst": false,
+       "params": [
+        {
+         "name": "json",
+         "type": "Map<String, dynamic>",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 235,
+        "calls": [
+         {
+          "target": "(json['temp'] as num)",
+          "method": "toDouble",
+          "offset": 312,
+          "region": "body",
+          "conditional": false,
+          "argCount": 0,
+          "namedArgs": []
+         },
+         {
+          "target": "WeatherCondition.values",
+          "method": "byName",
+          "offset": 363,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         },
+         {
+          "target": "DateTime",
+          "method": "parse",
+          "offset": 441,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [
+         "Weather"
+        ],
+        "emits": [],
+        "returns": [
+         "Weather(city: json['city'] as String, temperature: (json['temp'] as num).toDouble(), condition: WeatherCondition.values.byName(json['condition'] as String), updatedAt: DateTime.parse(json['updated_at'] as String))"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [
+         {
+          "target": "json",
+          "key": "city",
+          "cast": "String",
+          "arg": "city",
+          "argSource": "json['city'] as String"
+         },
+         {
+          "target": "json",
+          "key": "temp",
+          "cast": "num",
+          "arg": "temperature",
+          "argSource": "(json['temp'] as num).toDouble()"
+         },
+         {
+          "target": "json",
+          "key": "condition",
+          "cast": "String",
+          "arg": "condition",
+          "argSource": "WeatherCondition.values.byName(json['condition'] as String)"
+         },
+         {
+          "target": "json",
+          "key": "updated_at",
+          "cast": "String",
+          "arg": "updatedAt",
+          "argSource": "DateTime.parse(json['updated_at'] as String)"
+         }
+        ],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": [
+         "Weather",
+         "WeatherCondition.values.byName",
+         "DateTime.parse"
+        ],
+        "jsonParam": "json"
+       },
+       "bodySource": "{return Weather(city: json['city'] as String, temperature: (json['temp'] as num).toDouble(), condition: WeatherCondition.values.byName(json['condition'] as String), updatedAt: DateTime.parse(json['updated_at'] as String));}"
+      }
+     ],
+     "fields": [
+      {
+       "name": "city",
+       "type": "String",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      },
+      {
+       "name": "temperature",
+       "type": "double",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      },
+      {
+       "name": "condition",
+       "type": "WeatherCondition",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      },
+      {
+       "name": "updatedAt",
+       "type": "DateTime",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      }
+     ],
+     "methods": [
+      {
+       "name": "toJson",
+       "returnType": "Map<String, dynamic>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [],
+       "params": [],
+       "body": {
+        "offset": 645,
+        "calls": [
+         {
+          "target": "updatedAt",
+          "method": "toIso8601String",
+          "offset": 760,
+          "region": "body",
+          "conditional": false,
+          "argCount": 0,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [],
+        "emits": [],
+        "returns": [
+         "{'city' : city, 'temp' : temperature, 'condition' : condition.name, 'updated_at' : updatedAt.toIso8601String()}"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [
+         "city",
+         "temp",
+         "condition",
+         "updated_at"
+        ],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [
+    {
+     "name": "WeatherCondition",
+     "line": 1,
+     "values": [
+      {
+       "name": "sunny",
+       "annotations": []
+      },
+      {
+       "name": "cloudy",
+       "annotations": []
+      },
+      {
+       "name": "rainy",
+       "annotations": []
+      }
+     ]
+    }
+   ],
+   "variables": [],
+   "functions": [],
+   "routes": []
+  },
+  {
+   "path": "lib/screens/home_screen.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "package:flutter/material.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../models/weather.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../services/weather_service.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../widgets/temperature_label.dart",
+     "prefix": null
+    }
+   ],
+   "parts": [],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "HomeScreen",
+     "line": 7,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": "StatefulWidget",
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": true,
+       "params": [
+        {
+         "name": "key",
+         "type": "",
+         "isNamed": true,
+         "isRequired": false,
+         "isFieldFormal": false,
+         "isSuperFormal": true,
+         "defaultValue": null,
+         "annotations": []
+        },
+        {
+         "name": "service",
+         "type": "",
+         "isNamed": true,
+         "isRequired": false,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 249,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      }
+     ],
+     "fields": [
+      {
+       "name": "service",
+       "type": "WeatherService?",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      }
+     ],
+     "methods": [
+      {
+       "name": "createState",
+       "returnType": "State<HomeScreen>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [
+        "override"
+       ],
+       "params": [],
+       "body": {
+        "offset": 332,
+        "calls": [],
+        "localCalls": [
+         "_HomeScreenState"
+        ],
+        "emits": [],
+        "returns": [
+         "_HomeScreenState()"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      }
+     ]
+    },
+    {
+     "name": "_HomeScreenState",
+     "line": 16,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": "State<HomeScreen>",
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [],
+     "fields": [
+      {
+       "name": "_service",
+       "type": "WeatherService",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": true,
+       "isConst": false,
+       "initializer": "widget.service ?? WeatherService()",
+       "annotations": []
+      },
+      {
+       "name": "_weather",
+       "type": "Weather?",
+       "isStatic": false,
+       "isFinal": false,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      },
+      {
+       "name": "_error",
+       "type": "String?",
+       "isStatic": false,
+       "isFinal": false,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      }
+     ],
+     "methods": [
+      {
+       "name": "_load",
+       "returnType": "Future<void>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": true,
+       "annotations": [],
+       "params": [],
+       "body": {
+        "offset": 547,
+        "calls": [
+         {
+          "target": "_service",
+          "method": "fetchWeather",
+          "offset": 593,
+          "region": "try",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         },
+         {
+          "target": "e",
+          "method": "toString",
+          "offset": 718,
+          "region": "catch",
+          "conditional": true,
+          "argCount": 0,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [
+         "setState",
+         "setState"
+        ],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": true,
+        "catchCount": 1,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      },
+      {
+       "name": "build",
+       "returnType": "Widget",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [
+        "override"
+       ],
+       "params": [
+        {
+         "name": "context",
+         "type": "BuildContext",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "body": {
+        "offset": 793,
+        "calls": [],
+        "localCalls": [
+         "Scaffold",
+         "AppBar",
+         "Center",
+         "TemperatureLabel",
+         "Text",
+         "FloatingActionButton"
+        ],
+        "emits": [],
+        "returns": [
+         "Scaffold(appBar: AppBar(title: const Text('Weather')), body: Center(child: weather != null ? TemperatureLabel(value: weather.temperature) : Text(_error ?? 'Tap refresh')), floatingActionButton: FloatingActionButton(onPressed: _load, child: const Icon(Icons.refresh)))"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": [
+         "Scaffold",
+         "AppBar",
+         "Text",
+         "Center",
+         "TemperatureLabel",
+         "FloatingActionButton",
+         "Icon"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [],
+   "variables": [],
+   "functions": [],
+   "routes": []
+  },
+  {
+   "path": "lib/screens/settings_screen.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "package:flutter/material.dart",
+     "prefix": null
+    }
+   ],
+   "parts": [],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "SettingsScreen",
+     "line": 3,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": "StatelessWidget",
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": true,
+       "params": [
+        {
+         "name": "key",
+         "type": "",
+         "isNamed": true,
+         "isRequired": false,
+         "isFieldFormal": false,
+         "isSuperFormal": true,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 123,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      }
+     ],
+     "fields": [],
+     "methods": [
+      {
+       "name": "build",
+       "returnType": "Widget",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [
+        "override"
+       ],
+       "params": [
+        {
+         "name": "context",
+         "type": "BuildContext",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "body": {
+        "offset": 175,
+        "calls": [],
+        "localCalls": [
+         "Scaffold",
+         "AppBar"
+        ],
+        "emits": [],
+        "returns": [
+         "Scaffold(appBar: AppBar(title: const Text('Settings')))"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": [
+         "Scaffold",
+         "AppBar",
+         "Text"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [],
+   "variables": [],
+   "functions": [],
+   "routes": []
+  },
+  {
+   "path": "lib/services/weather_service.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "dart:convert",
+     "prefix": null
+    },
+    {
+     "uri": "package:http/http.dart",
+     "prefix": "http"
+    },
+    {
+     "uri": "../models/weather.dart",
+     "prefix": null
+    }
+   ],
+   "parts": [],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "WeatherService",
+     "line": 7,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": null,
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": false,
+       "params": [
+        {
+         "name": "client",
+         "type": "http.Client?",
+         "isNamed": true,
+         "isRequired": false,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 198,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      }
+     ],
+     "fields": [
+      {
+       "name": "_client",
+       "type": "http.Client",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      }
+     ],
+     "methods": [
+      {
+       "name": "fetchWeather",
+       "returnType": "Future<Weather>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": true,
+       "annotations": [],
+       "params": [
+        {
+         "name": "city",
+         "type": "String",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "body": {
+        "offset": 275,
+        "calls": [
+         {
+          "target": "_client",
+          "method": "get",
+          "offset": 310,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         },
+         {
+          "target": "Uri",
+          "method": "parse",
+          "offset": 322,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         },
+         {
+          "target": "Weather",
+          "method": "fromJson",
+          "offset": 509,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [
+         "Exception",
+         "jsonDecode"
+        ],
+        "emits": [],
+        "returns": [
+         "Weather.fromJson(jsonDecode(response.body) as Map<String, dynamic>)"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": true,
+        "checksStatusCode": true,
+        "constructed": [
+         "Uri.parse",
+         "Exception",
+         "Weather.fromJson"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [],
+   "variables": [],
+   "functions": [],
+   "routes": []
+  },
+  {
+   "path": "lib/widgets/temperature_label.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "package:flutter/material.dart",
+     "prefix": null
+    }
+   ],
+   "parts": [],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "TemperatureLabel",
+     "line": 3,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": "StatelessWidget",
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": true,
+       "params": [
+        {
+         "name": "key",
+         "type": "",
+         "isNamed": true,
+         "isRequired": false,
+         "isFieldFormal": false,
+         "isSuperFormal": true,
+         "defaultValue": null,
+         "annotations": []
+        },
+        {
+         "name": "value",
+         "type": "",
+         "isNamed": true,
+         "isRequired": true,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        },
+        {
+         "name": "unit",
+         "type": "",
+         "isNamed": true,
+         "isRequired": false,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": "'C'",
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 165,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      }
+     ],
+     "fields": [
+      {
+       "name": "value",
+       "type": "double",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      },
+      {
+       "name": "unit",
+       "type": "String",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      }
+     ],
+     "methods": [
+      {
+       "name": "build",
+       "returnType": "Widget",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [
+        "override"
+       ],
+       "params": [
+        {
+         "name": "context",
+         "type": "BuildContext",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "body": {
+        "offset": 261,
+        "calls": [
+         {
+          "target": "value",
+          "method": "toStringAsFixed",
+          "offset": 272,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [
+         "Text"
+        ],
+        "emits": [],
+        "returns": [
+         "Text('${value.toStringAsFixed(1)}°$unit')"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": [
+         "Text"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [],
+   "variables": [],
+   "functions": [],
+   "routes": []
+  }
+ ]
+}

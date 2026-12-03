@@ -1,0 +1,20 @@
+{
+  "extension.description": "Recognises any Flutter project with the Dart analyzer (bloc, riverpod, provider, clean architecture, feature-first) and generates tests that fit it: bloc_test + mocktail, repository success/error/timeout, JSON round trips and widget tests.",
+  "command.refreshMap": "Refresh Project Map",
+  "command.generateTest": "Generate Test",
+  "command.generateMissingTests": "Generate Missing Tests",
+  "command.openTest": "Open Test",
+  "command.runTest": "Run Test",
+  "command.openSource": "Open Source",
+  "command.showLog": "Show Log",
+  "view.projectMap": "Project Map",
+  "view.projectMap.welcome": "No Flutter project (pubspec.yaml with the Flutter SDK) in this workspace yet.\n[Refresh](command:flutterTestArchitect.refreshMap)",
+  "config.flutterSdkPath": "Flutter SDK folder. Empty: uses `dart.flutterSdkPath`, `FLUTTER_ROOT`, `PATH` and common install folders.",
+  "config.mockStyle": "How generated tests replace collaborators.",
+  "config.mockStyle.auto": "mocktail (asks before adding it), falls back to fakes if you decline.",
+  "config.mockStyle.mocktail": "Always mocktail.",
+  "config.mockStyle.fakes": "Hand-written noSuchMethod fakes; no extra package.",
+  "config.refreshOnSave": "Re-analyze the project when a Dart file, pubspec.yaml or .flutter_architect/config.json is saved.",
+  "capabilities.untrustedWorkspaces": "Runs the Flutter SDK (dart, flutter pub add) in your project.",
+  "capabilities.virtualWorkspaces": "Needs local files and the Flutter SDK."
+}

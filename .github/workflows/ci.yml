@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Typecheck, lint, unit tests
+        run: npm test
+      - name: Package
+        if: runner.os == 'Linux'
+        run: npm run package
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: vsix
+          path: '*.vsix'
+
+  flutter:
+    name: Generated tests pass (${{ matrix.mode }})
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [mocktail, fakes]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: npm ci
+      - name: Pub get for the samples
+        run: for d in samples/*/; do (cd "$d" && flutter pub get); done
+      - name: Integration tests in VS Code
+        if: matrix.mode == 'mocktail'
+        run: npm run compile-tests && npm run build && xvfb-run -a npx vscode-test
+      - name: Generate a test for every sample class and run flutter test
+        run: npm run test:flutter
+        env:
+          FTA_MODE: ${{ matrix.mode }}

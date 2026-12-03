@@ -1,0 +1,10 @@
+node_modules/
+dist/
+out/
+.vscode-test/
+*.vsix
+.DS_Store
+analyzer_helper/.dart_tool/
+analyzer_helper/pubspec.lock
+samples/*/.dart_tool/
+samples/*/build/

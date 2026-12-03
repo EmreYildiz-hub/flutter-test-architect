@@ -1,0 +1,14 @@
+name: fta_analyzer_helper
+description: >-
+  Reads the classes of a Flutter project with package:analyzer (syntax only, no
+  resolution) and prints a JSON project outline for the Flutter Test Architect
+  VS Code extension.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  # Only APIs that exist from 6.x to 13.x are used (see bin/fta_analyze.dart).
+  analyzer: '>=6.4.0 <14.0.0'

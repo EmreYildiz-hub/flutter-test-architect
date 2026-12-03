@@ -1,0 +1,284 @@
+{
+  "name": "flutter-test-architect",
+  "displayName": "Flutter Test Architect",
+  "description": "%extension.description%",
+  "version": "0.1.0",
+  "publisher": "EmreY",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "homepage": "https://github.com/EmreYildiz-hub/flutter-test-architect#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/EmreYildiz-hub/flutter-test-architect.git"
+  },
+  "bugs": {
+    "url": "https://github.com/EmreYildiz-hub/flutter-test-architect/issues"
+  },
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Testing",
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "flutter",
+    "dart",
+    "test",
+    "testing",
+    "unit test",
+    "widget test",
+    "bloc_test",
+    "mocktail",
+    "bloc",
+    "cubit",
+    "riverpod",
+    "provider",
+    "dio",
+    "http",
+    "freezed",
+    "json_serializable",
+    "test generator"
+  ],
+  "galleryBanner": {
+    "color": "#0B1F3A",
+    "theme": "dark"
+  },
+  "activationEvents": [
+    "workspaceContains:**/pubspec.yaml"
+  ],
+  "main": "./dist/extension.js",
+  "l10n": "./l10n",
+  "contributes": {
+    "commands": [
+      {
+        "command": "flutterTestArchitect.refreshMap",
+        "title": "%command.refreshMap%",
+        "category": "Flutter Test Architect",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "flutterTestArchitect.generateTest",
+        "title": "%command.generateTest%",
+        "category": "Flutter Test Architect",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "flutterTestArchitect.generateMissingTests",
+        "title": "%command.generateMissingTests%",
+        "category": "Flutter Test Architect",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "flutterTestArchitect.openTest",
+        "title": "%command.openTest%",
+        "category": "Flutter Test Architect",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "flutterTestArchitect.runTest",
+        "title": "%command.runTest%",
+        "category": "Flutter Test Architect",
+        "icon": "$(play)"
+      },
+      {
+        "command": "flutterTestArchitect.openSource",
+        "title": "%command.openSource%",
+        "category": "Flutter Test Architect"
+      },
+      {
+        "command": "flutterTestArchitect.showLog",
+        "title": "%command.showLog%",
+        "category": "Flutter Test Architect",
+        "icon": "$(output)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "flutterTestArchitect",
+          "title": "Flutter Test Architect",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "flutterTestArchitect": [
+        {
+          "id": "flutterTestArchitect.projectMap",
+          "name": "%view.projectMap%"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "flutterTestArchitect.projectMap",
+        "contents": "%view.projectMap.welcome%"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "flutterTestArchitect.refreshMap",
+          "when": "view == flutterTestArchitect.projectMap",
+          "group": "navigation@1"
+        },
+        {
+          "command": "flutterTestArchitect.showLog",
+          "when": "view == flutterTestArchitect.projectMap",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "flutterTestArchitect.generateTest",
+          "when": "view == flutterTestArchitect.projectMap && viewItem =~ /^fta\\.item/",
+          "group": "inline@1"
+        },
+        {
+          "command": "flutterTestArchitect.openTest",
+          "when": "view == flutterTestArchitect.projectMap && viewItem =~ /\\.tested$/",
+          "group": "inline@2"
+        },
+        {
+          "command": "flutterTestArchitect.runTest",
+          "when": "view == flutterTestArchitect.projectMap && viewItem =~ /\\.tested$/",
+          "group": "inline@3"
+        },
+        {
+          "command": "flutterTestArchitect.generateTest",
+          "when": "view == flutterTestArchitect.projectMap && viewItem =~ /^fta\\.item/",
+          "group": "1_test@1"
+        },
+        {
+          "command": "flutterTestArchitect.openTest",
+          "when": "view == flutterTestArchitect.projectMap && viewItem =~ /\\.tested$/",
+          "group": "1_test@2"
+        },
+        {
+          "command": "flutterTestArchitect.runTest",
+          "when": "view == flutterTestArchitect.projectMap && viewItem =~ /\\.tested$/",
+          "group": "1_test@3"
+        },
+        {
+          "command": "flutterTestArchitect.openSource",
+          "when": "view == flutterTestArchitect.projectMap && viewItem =~ /^fta\\.item/",
+          "group": "2_source@1"
+        },
+        {
+          "command": "flutterTestArchitect.generateMissingTests",
+          "when": "view == flutterTestArchitect.projectMap && viewItem =~ /^fta\\.(group|project)/",
+          "group": "1_test@1"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "flutterTestArchitect.generateTest",
+          "when": "resourceLangId == dart && resourcePath =~ /[\\\\/]lib[\\\\/]/",
+          "group": "flutterTestArchitect@1"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "flutterTestArchitect.generateTest",
+          "when": "resourceExtname == .dart && resourcePath =~ /[\\\\/]lib[\\\\/]/",
+          "group": "flutterTestArchitect@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "flutterTestArchitect.openTest",
+          "when": "false"
+        },
+        {
+          "command": "flutterTestArchitect.runTest",
+          "when": "false"
+        },
+        {
+          "command": "flutterTestArchitect.openSource",
+          "when": "false"
+        },
+        {
+          "command": "flutterTestArchitect.generateMissingTests",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Flutter Test Architect",
+      "properties": {
+        "flutterTestArchitect.flutterSdkPath": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "%config.flutterSdkPath%"
+        },
+        "flutterTestArchitect.mockStyle": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "mocktail",
+            "fakes"
+          ],
+          "enumDescriptions": [
+            "%config.mockStyle.auto%",
+            "%config.mockStyle.mocktail%",
+            "%config.mockStyle.fakes%"
+          ],
+          "default": "auto",
+          "description": "%config.mockStyle%"
+        },
+        "flutterTestArchitect.refreshOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.refreshOnSave%"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build:production",
+    "build": "node esbuild.mjs",
+    "build:production": "node esbuild.mjs --production",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src test",
+    "compile-tests": "tsc -p tsconfig.test.json",
+    "check": "npm run typecheck && npm run lint && npm run build && npm run compile-tests",
+    "test": "npm run check && npm run test:unit",
+    "test:unit": "mocha \"out/test/unit/**/*.test.js\"",
+    "test:flutter": "npm run check && node out/test/flutter/verifySamples.js",
+    "outlines": "npm run compile-tests && node out/test/flutter/refreshOutlines.js",
+    "package": "vsce package --no-dependencies",
+    "test:integration": "npm run check && vscode-test"
+  },
+  "dependencies": {
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@types/mocha": "10.0.10",
+    "@types/node": "22.20.7",
+    "@types/vscode": "1.95.0",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "4.1.1",
+    "esbuild": "0.28.2",
+    "eslint": "9.39.5",
+    "mocha": "11.8.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "%capabilities.untrustedWorkspaces%"
+    },
+    "virtualWorkspaces": {
+      "supported": false,
+      "description": "%capabilities.virtualWorkspaces%"
+    }
+  },
+  "pricing": "Free",
+  "qna": "marketplace"
+}

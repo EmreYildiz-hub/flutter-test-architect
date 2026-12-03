@@ -1,0 +1,14 @@
+**
+!dist/extension.js
+!analyzer_helper/pubspec.yaml
+!analyzer_helper/bin/fta_analyze.dart
+!media/activity.svg
+!media/icon.png
+!l10n/**
+!package.json
+!package.nls.json
+!package.nls.tr.json
+!README.md
+!README.tr.md
+!CHANGELOG.md
+!LICENSE

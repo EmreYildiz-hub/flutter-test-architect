@@ -1,0 +1,20 @@
+{
+  "extension.description": "Herhangi bir Flutter projesini Dart analyzer ile tanır (bloc, riverpod, provider, clean architecture, feature-first) ve yapısına uygun testler üretir: bloc_test + mocktail, repository başarılı/hatalı/zaman aşımı, JSON gidiş-dönüş ve widget testleri.",
+  "command.refreshMap": "Proje Haritasını Yenile",
+  "command.generateTest": "Test Üret",
+  "command.generateMissingTests": "Eksik Testleri Üret",
+  "command.openTest": "Testi Aç",
+  "command.runTest": "Testi Çalıştır",
+  "command.openSource": "Kaynağı Aç",
+  "command.showLog": "Günlüğü Göster",
+  "view.projectMap": "Proje Haritası",
+  "view.projectMap.welcome": "Bu çalışma alanında henüz Flutter projesi (Flutter SDK'lı pubspec.yaml) yok.\n[Yenile](command:flutterTestArchitect.refreshMap)",
+  "config.flutterSdkPath": "Flutter SDK klasörü. Boşsa `dart.flutterSdkPath`, `FLUTTER_ROOT`, `PATH` ve yaygın kurulum klasörleri denenir.",
+  "config.mockStyle": "Üretilen testler bağımlılıkları nasıl taklit etsin.",
+  "config.mockStyle.auto": "mocktail (eklemeden önce sorar); reddederseniz fake'lere döner.",
+  "config.mockStyle.mocktail": "Her zaman mocktail.",
+  "config.mockStyle.fakes": "Elle yazılmış noSuchMethod fake'leri; ek paket gerekmez.",
+  "config.refreshOnSave": "Bir Dart dosyası, pubspec.yaml veya .flutter_architect/config.json kaydedilince projeyi yeniden analiz et.",
+  "capabilities.untrustedWorkspaces": "Projenizde Flutter SDK'sını (dart, flutter pub add) çalıştırır.",
+  "capabilities.virtualWorkspaces": "Yerel dosyalara ve Flutter SDK'sına ihtiyaç duyar."
+}

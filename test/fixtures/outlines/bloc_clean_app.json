@@ -1,0 +1,4511 @@
+{
+ "version": 1,
+ "files": [
+  {
+   "path": "lib/core/di/injection.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "package:dio/dio.dart",
+     "prefix": null
+    },
+    {
+     "uri": "package:get_it/get_it.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../../features/auth/data/repositories/auth_repository_impl.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../../features/auth/domain/auth_repository.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../../features/auth/presentation/bloc/auth_bloc.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../../features/todos/data/datasources/todo_remote_data_source.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../../features/todos/data/repositories/todo_repository_impl.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../../features/todos/domain/repositories/todo_repository.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../../features/todos/presentation/cubit/todos_cubit.dart",
+     "prefix": null
+    }
+   ],
+   "parts": [],
+   "isPart": false,
+   "classes": [],
+   "enums": [],
+   "variables": [
+    {
+     "name": "getIt",
+     "line": 12,
+     "type": null,
+     "initializer": "GetIt.instance",
+     "call": null
+    }
+   ],
+   "functions": [
+    {
+     "name": "configureDependencies",
+     "line": 14,
+     "returnType": "void",
+     "annotations": [],
+     "params": []
+    }
+   ],
+   "routes": []
+  },
+  {
+   "path": "lib/core/error/exceptions.dart",
+   "diagnostics": 0,
+   "imports": [],
+   "parts": [],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "ServerException",
+     "line": 1,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": null,
+     "mixins": [],
+     "interfaces": [
+      "Exception"
+     ],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": true,
+       "params": [
+        {
+         "name": "message",
+         "type": "",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 82,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      }
+     ],
+     "fields": [
+      {
+       "name": "message",
+       "type": "String",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      }
+     ],
+     "methods": [
+      {
+       "name": "toString",
+       "returnType": "String",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [
+        "override"
+       ],
+       "params": [],
+       "body": {
+        "offset": 142,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [
+         "'ServerException($message)'"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [],
+   "variables": [],
+   "functions": [],
+   "routes": []
+  },
+  {
+   "path": "lib/core/router/app_router.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "package:go_router/go_router.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../../features/auth/presentation/pages/login_page.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../../features/todos/presentation/pages/todo_detail_page.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../../features/todos/presentation/pages/todos_page.dart",
+     "prefix": null
+    }
+   ],
+   "parts": [],
+   "isPart": false,
+   "classes": [],
+   "enums": [],
+   "variables": [
+    {
+     "name": "appRouter",
+     "line": 7,
+     "type": null,
+     "initializer": "GoRouter(initialLocation: '/login', routes: [GoRoute(path: '/login', name: 'login', builder: (context, state) => const LoginPage()), GoRoute(path: '/todos', name: 'todos', builder: (context, state) => const TodosPage(), routes: [GoRoute(path: ':id', name: 'todoDetail', builder: (context, state) => TodoDetailPage(id: state.pathParameters['id']!))])])",
+     "call": {
+      "callee": "GoRouter",
+      "typeArgs": [],
+      "firstArg": "initialLocation: '/login'",
+      "constructed": [
+       "GoRouter",
+       "GoRoute",
+       "LoginPage",
+       "TodosPage",
+       "TodoDetailPage"
+      ]
+     }
+    }
+   ],
+   "functions": [],
+   "routes": [
+    {
+     "kind": "GoRoute",
+     "line": 10,
+     "path": "/login",
+     "fullPath": "/login",
+     "name": "login",
+     "widgets": [
+      "LoginPage"
+     ]
+    },
+    {
+     "kind": "GoRoute",
+     "line": 11,
+     "path": "/todos",
+     "fullPath": "/todos",
+     "name": "todos",
+     "widgets": [
+      "TodosPage"
+     ]
+    },
+    {
+     "kind": "GoRoute",
+     "line": 16,
+     "path": ":id",
+     "fullPath": "/todos/:id",
+     "name": "todoDetail",
+     "widgets": [
+      "TodoDetailPage"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "lib/features/auth/data/models/user_model.dart",
+   "diagnostics": 0,
+   "imports": [],
+   "parts": [],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "UserModel",
+     "line": 1,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": null,
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": true,
+       "params": [
+        {
+         "name": "id",
+         "type": "",
+         "isNamed": true,
+         "isRequired": true,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        },
+        {
+         "name": "email",
+         "type": "",
+         "isNamed": true,
+         "isRequired": true,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        },
+        {
+         "name": "name",
+         "type": "",
+         "isNamed": true,
+         "isRequired": true,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        },
+        {
+         "name": "avatarUrl",
+         "type": "",
+         "isNamed": true,
+         "isRequired": false,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 112,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      },
+      {
+       "name": "fromJson",
+       "isFactory": true,
+       "isConst": false,
+       "params": [
+        {
+         "name": "json",
+         "type": "Map<String, dynamic>",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 171,
+        "calls": [],
+        "localCalls": [
+         "UserModel"
+        ],
+        "emits": [],
+        "returns": [
+         "UserModel(id: json['id'] as String, email: json['email'] as String, name: json['full_name'] as String, avatarUrl: json['avatar_url'] as String?)"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [
+         {
+          "target": "json",
+          "key": "id",
+          "cast": "String",
+          "arg": "id",
+          "argSource": "json['id'] as String"
+         },
+         {
+          "target": "json",
+          "key": "email",
+          "cast": "String",
+          "arg": "email",
+          "argSource": "json['email'] as String"
+         },
+         {
+          "target": "json",
+          "key": "full_name",
+          "cast": "String",
+          "arg": "name",
+          "argSource": "json['full_name'] as String"
+         },
+         {
+          "target": "json",
+          "key": "avatar_url",
+          "cast": "String?",
+          "arg": "avatarUrl",
+          "argSource": "json['avatar_url'] as String?"
+         }
+        ],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": [
+         "UserModel"
+        ],
+        "jsonParam": "json"
+       },
+       "bodySource": "{return UserModel(id: json['id'] as String, email: json['email'] as String, name: json['full_name'] as String, avatarUrl: json['avatar_url'] as String?);}"
+      }
+     ],
+     "fields": [
+      {
+       "name": "id",
+       "type": "String",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      },
+      {
+       "name": "email",
+       "type": "String",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      },
+      {
+       "name": "name",
+       "type": "String",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      },
+      {
+       "name": "avatarUrl",
+       "type": "String?",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      }
+     ],
+     "methods": [
+      {
+       "name": "toJson",
+       "returnType": "Map<String, dynamic>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [],
+       "params": [],
+       "body": {
+        "offset": 488,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [
+         "{'id' : id, 'email' : email, 'full_name' : name, 'avatar_url' : avatarUrl}"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [
+         "id",
+         "email",
+         "full_name",
+         "avatar_url"
+        ],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [],
+   "variables": [],
+   "functions": [],
+   "routes": []
+  },
+  {
+   "path": "lib/features/auth/data/repositories/auth_repository_impl.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "package:dio/dio.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../../domain/auth_repository.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../models/user_model.dart",
+     "prefix": null
+    }
+   ],
+   "parts": [],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "AuthRepositoryImpl",
+     "line": 6,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": null,
+     "mixins": [],
+     "interfaces": [
+      "AuthRepository"
+     ],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": false,
+       "params": [
+        {
+         "name": "dio",
+         "type": "Dio",
+         "isNamed": true,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 219,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      }
+     ],
+     "fields": [
+      {
+       "name": "_dio",
+       "type": "Dio",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      }
+     ],
+     "methods": [
+      {
+       "name": "login",
+       "returnType": "Future<UserModel>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": true,
+       "annotations": [
+        "override"
+       ],
+       "params": [
+        {
+         "name": "email",
+         "type": "String",
+         "isNamed": true,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        },
+        {
+         "name": "password",
+         "type": "String",
+         "isNamed": true,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "body": {
+        "offset": 330,
+        "calls": [
+         {
+          "target": "_dio",
+          "method": "post",
+          "offset": 365,
+          "region": "body",
+          "conditional": false,
+          "argCount": 2,
+          "namedArgs": [
+           "data"
+          ]
+         },
+         {
+          "target": "UserModel",
+          "method": "fromJson",
+          "offset": 489,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [],
+        "emits": [],
+        "returns": [
+         "UserModel.fromJson(response.data!['user'] as Map<String, dynamic>)"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [
+         {
+          "callee": "_dio.post",
+          "typeArgs": [
+           "Map<String, dynamic>"
+          ]
+         }
+        ],
+        "indexKeys": [
+         {
+          "target": "response.data!",
+          "key": "user",
+          "cast": "Map<String, dynamic>",
+          "arg": null,
+          "argSource": "response.data!['user'] as Map<String, dynamic>"
+         }
+        ],
+        "mapKeys": [
+         "email",
+         "password"
+        ],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": [
+         "UserModel.fromJson"
+        ]
+       }
+      },
+      {
+       "name": "logout",
+       "returnType": "Future<void>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": true,
+       "annotations": [
+        "override"
+       ],
+       "params": [],
+       "body": {
+        "offset": 598,
+        "calls": [
+         {
+          "target": "_dio",
+          "method": "post",
+          "offset": 616,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [
+         {
+          "callee": "_dio.post",
+          "typeArgs": [
+           "void"
+          ]
+         }
+        ],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [],
+   "variables": [],
+   "functions": [],
+   "routes": []
+  },
+  {
+   "path": "lib/features/auth/domain/auth_repository.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "../data/models/user_model.dart",
+     "prefix": null
+    }
+   ],
+   "parts": [],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "AuthRepository",
+     "line": 3,
+     "isAbstract": true,
+     "isSealed": false,
+     "superclass": null,
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [],
+     "fields": [],
+     "methods": [
+      {
+       "name": "login",
+       "returnType": "Future<UserModel>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": true,
+       "isAsync": false,
+       "annotations": [],
+       "params": [
+        {
+         "name": "email",
+         "type": "String",
+         "isNamed": true,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        },
+        {
+         "name": "password",
+         "type": "String",
+         "isNamed": true,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "body": {
+        "offset": 160,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      },
+      {
+       "name": "logout",
+       "returnType": "Future<void>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": true,
+       "isAsync": false,
+       "annotations": [],
+       "params": [],
+       "body": {
+        "offset": 185,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [],
+   "variables": [],
+   "functions": [],
+   "routes": []
+  },
+  {
+   "path": "lib/features/auth/presentation/bloc/auth_bloc.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "package:equatable/equatable.dart",
+     "prefix": null
+    },
+    {
+     "uri": "package:flutter_bloc/flutter_bloc.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../../data/models/user_model.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../../domain/auth_repository.dart",
+     "prefix": null
+    }
+   ],
+   "parts": [
+    "auth_event.dart",
+    "auth_state.dart"
+   ],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "AuthBloc",
+     "line": 10,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": "Bloc<AuthEvent, AuthState>",
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": false,
+       "params": [
+        {
+         "name": "authRepository",
+         "type": "AuthRepository",
+         "isNamed": true,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [
+        "const AuthInitial()"
+       ],
+       "redirectsTo": null,
+       "body": {
+        "offset": 413,
+        "calls": [],
+        "localCalls": [
+         "on",
+         "on"
+        ],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [
+         {
+          "event": "LoginRequested",
+          "handler": "_onLoginRequested"
+         },
+         {
+          "event": "LogoutRequested",
+          "handler": "_onLogoutRequested"
+         }
+        ],
+        "providerRefs": [],
+        "genericCalls": [
+         {
+          "callee": "on",
+          "typeArgs": [
+           "LoginRequested"
+          ]
+         },
+         {
+          "callee": "on",
+          "typeArgs": [
+           "LogoutRequested"
+          ]
+         }
+        ],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": "{on<LoginRequested>(_onLoginRequested); on<LogoutRequested>(_onLogoutRequested);}"
+      }
+     ],
+     "fields": [
+      {
+       "name": "_authRepository",
+       "type": "AuthRepository",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      }
+     ],
+     "methods": [
+      {
+       "name": "_onLoginRequested",
+       "returnType": "Future<void>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": true,
+       "annotations": [],
+       "params": [
+        {
+         "name": "event",
+         "type": "LoginRequested",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        },
+        {
+         "name": "emit",
+         "type": "Emitter<AuthState>",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "body": {
+        "offset": 629,
+        "calls": [
+         {
+          "target": "_authRepository",
+          "method": "login",
+          "offset": 703,
+          "region": "try",
+          "conditional": false,
+          "argCount": 2,
+          "namedArgs": [
+           "email",
+           "password"
+          ]
+         },
+         {
+          "target": "e",
+          "method": "toString",
+          "offset": 850,
+          "region": "catch",
+          "conditional": false,
+          "argCount": 0,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [
+         "AuthAuthenticated",
+         "AuthFailure"
+        ],
+        "emits": [
+         {
+          "source": "const AuthLoading()",
+          "offset": 641,
+          "region": "body",
+          "conditional": false,
+          "constructed": [
+           "AuthLoading"
+          ]
+         },
+         {
+          "source": "AuthAuthenticated(user)",
+          "offset": 778,
+          "region": "try",
+          "conditional": false,
+          "constructed": [
+           "AuthAuthenticated"
+          ]
+         },
+         {
+          "source": "AuthFailure(e.toString())",
+          "offset": 833,
+          "region": "catch",
+          "conditional": false,
+          "constructed": [
+           "AuthFailure"
+          ]
+         }
+        ],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": true,
+        "catchCount": 1,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": [
+         "AuthLoading",
+         "AuthAuthenticated",
+         "AuthFailure"
+        ]
+       }
+      },
+      {
+       "name": "_onLogoutRequested",
+       "returnType": "Future<void>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": true,
+       "annotations": [],
+       "params": [
+        {
+         "name": "event",
+         "type": "LogoutRequested",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        },
+        {
+         "name": "emit",
+         "type": "Emitter<AuthState>",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "body": {
+        "offset": 959,
+        "calls": [
+         {
+          "target": "_authRepository",
+          "method": "logout",
+          "offset": 977,
+          "region": "body",
+          "conditional": false,
+          "argCount": 0,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [],
+        "emits": [
+         {
+          "source": "const AuthInitial()",
+          "offset": 1007,
+          "region": "body",
+          "conditional": false,
+          "constructed": [
+           "AuthInitial"
+          ]
+         }
+        ],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": [
+         "AuthInitial"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [],
+   "variables": [],
+   "functions": [],
+   "routes": []
+  },
+  {
+   "path": "lib/features/auth/presentation/bloc/auth_event.dart",
+   "diagnostics": 0,
+   "imports": [],
+   "parts": [],
+   "isPart": true,
+   "classes": [
+    {
+     "name": "AuthEvent",
+     "line": 3,
+     "isAbstract": false,
+     "isSealed": true,
+     "superclass": "Equatable",
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": true,
+       "params": [],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 89,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      }
+     ],
+     "fields": [],
+     "methods": [
+      {
+       "name": "props",
+       "returnType": "List<Object?>",
+       "isStatic": false,
+       "isGetter": true,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [
+        "override"
+       ],
+       "params": [],
+       "body": {
+        "offset": 130,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [
+         "[]"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      }
+     ]
+    },
+    {
+     "name": "LoginRequested",
+     "line": 10,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": "AuthEvent",
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": true,
+       "params": [
+        {
+         "name": "email",
+         "type": "",
+         "isNamed": true,
+         "isRequired": true,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        },
+        {
+         "name": "password",
+         "type": "",
+         "isNamed": true,
+         "isRequired": true,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 256,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      }
+     ],
+     "fields": [
+      {
+       "name": "email",
+       "type": "String",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      },
+      {
+       "name": "password",
+       "type": "String",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      }
+     ],
+     "methods": [
+      {
+       "name": "props",
+       "returnType": "List<Object?>",
+       "isStatic": false,
+       "isGetter": true,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [
+        "override"
+       ],
+       "params": [],
+       "body": {
+        "offset": 345,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [
+         "[email, password]"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      }
+     ]
+    },
+    {
+     "name": "LogoutRequested",
+     "line": 20,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": "AuthEvent",
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": true,
+       "params": [],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 443,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      }
+     ],
+     "fields": [],
+     "methods": []
+    }
+   ],
+   "enums": [],
+   "variables": [],
+   "functions": [],
+   "routes": []
+  },
+  {
+   "path": "lib/features/auth/presentation/bloc/auth_state.dart",
+   "diagnostics": 0,
+   "imports": [],
+   "parts": [],
+   "isPart": true,
+   "classes": [
+    {
+     "name": "AuthState",
+     "line": 3,
+     "isAbstract": false,
+     "isSealed": true,
+     "superclass": "Equatable",
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": true,
+       "params": [],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 89,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      }
+     ],
+     "fields": [],
+     "methods": [
+      {
+       "name": "props",
+       "returnType": "List<Object?>",
+       "isStatic": false,
+       "isGetter": true,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [
+        "override"
+       ],
+       "params": [],
+       "body": {
+        "offset": 130,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [
+         "[]"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      }
+     ]
+    },
+    {
+     "name": "AuthInitial",
+     "line": 10,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": "AuthState",
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": true,
+       "params": [],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 205,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      }
+     ],
+     "fields": [],
+     "methods": []
+    },
+    {
+     "name": "AuthLoading",
+     "line": 14,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": "AuthState",
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": true,
+       "params": [],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 275,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      }
+     ],
+     "fields": [],
+     "methods": []
+    },
+    {
+     "name": "AuthAuthenticated",
+     "line": 18,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": "AuthState",
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": true,
+       "params": [
+        {
+         "name": "user",
+         "type": "",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 366,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      }
+     ],
+     "fields": [
+      {
+       "name": "user",
+       "type": "UserModel",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      }
+     ],
+     "methods": [
+      {
+       "name": "props",
+       "returnType": "List<Object?>",
+       "isStatic": false,
+       "isGetter": true,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [
+        "override"
+       ],
+       "params": [],
+       "body": {
+        "offset": 432,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [
+         "[user.id]"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      }
+     ]
+    },
+    {
+     "name": "AuthFailure",
+     "line": 27,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": "AuthState",
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": true,
+       "params": [
+        {
+         "name": "message",
+         "type": "",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 526,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      }
+     ],
+     "fields": [
+      {
+       "name": "message",
+       "type": "String",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      }
+     ],
+     "methods": [
+      {
+       "name": "props",
+       "returnType": "List<Object?>",
+       "isStatic": false,
+       "isGetter": true,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [
+        "override"
+       ],
+       "params": [],
+       "body": {
+        "offset": 592,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [
+         "[message]"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [],
+   "variables": [],
+   "functions": [],
+   "routes": []
+  },
+  {
+   "path": "lib/features/auth/presentation/pages/login_page.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "package:flutter/material.dart",
+     "prefix": null
+    },
+    {
+     "uri": "package:flutter_bloc/flutter_bloc.dart",
+     "prefix": null
+    },
+    {
+     "uri": "package:go_router/go_router.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../bloc/auth_bloc.dart",
+     "prefix": null
+    }
+   ],
+   "parts": [],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "LoginPage",
+     "line": 7,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": "StatefulWidget",
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": true,
+       "params": [
+        {
+         "name": "key",
+         "type": "",
+         "isNamed": true,
+         "isRequired": false,
+         "isFieldFormal": false,
+         "isSuperFormal": true,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 238,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      }
+     ],
+     "fields": [],
+     "methods": [
+      {
+       "name": "createState",
+       "returnType": "State<LoginPage>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [
+        "override"
+       ],
+       "params": [],
+       "body": {
+        "offset": 286,
+        "calls": [],
+        "localCalls": [
+         "_LoginPageState"
+        ],
+        "emits": [],
+        "returns": [
+         "_LoginPageState()"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      }
+     ]
+    },
+    {
+     "name": "_LoginPageState",
+     "line": 14,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": "State<LoginPage>",
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [],
+     "fields": [
+      {
+       "name": "_email",
+       "type": null,
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": "TextEditingController()",
+       "annotations": []
+      },
+      {
+       "name": "_password",
+       "type": null,
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": "TextEditingController()",
+       "annotations": []
+      }
+     ],
+     "methods": [
+      {
+       "name": "dispose",
+       "returnType": "void",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [
+        "override"
+       ],
+       "params": [],
+       "body": {
+        "offset": 477,
+        "calls": [
+         {
+          "target": "_email",
+          "method": "dispose",
+          "offset": 483,
+          "region": "body",
+          "conditional": false,
+          "argCount": 0,
+          "namedArgs": []
+         },
+         {
+          "target": "_password",
+          "method": "dispose",
+          "offset": 505,
+          "region": "body",
+          "conditional": false,
+          "argCount": 0,
+          "namedArgs": []
+         },
+         {
+          "target": "super",
+          "method": "dispose",
+          "offset": 530,
+          "region": "body",
+          "conditional": false,
+          "argCount": 0,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      },
+      {
+       "name": "build",
+       "returnType": "Widget",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [
+        "override"
+       ],
+       "params": [
+        {
+         "name": "context",
+         "type": "BuildContext",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "body": {
+        "offset": 601,
+        "calls": [
+         {
+          "target": "context",
+          "method": "go",
+          "offset": 736,
+          "region": "body",
+          "conditional": true,
+          "argCount": 1,
+          "namedArgs": []
+         },
+         {
+          "target": "context.read<AuthBloc>()",
+          "method": "add",
+          "offset": 1299,
+          "region": "body",
+          "conditional": true,
+          "argCount": 1,
+          "namedArgs": []
+         },
+         {
+          "target": "context",
+          "method": "read",
+          "offset": 1299,
+          "region": "body",
+          "conditional": true,
+          "argCount": 0,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [
+         "BlocConsumer",
+         "Scaffold",
+         "AppBar",
+         "Column",
+         "TextField",
+         "TextField",
+         "Text",
+         "ElevatedButton",
+         "LoginRequested"
+        ],
+        "emits": [],
+        "returns": [
+         "BlocConsumer<AuthBloc, AuthState>(listener: (context, state) {if (state is AuthAuthenticated) {context.go('/todos');}}, builder: (context, state) {return Scaffold(appBar: AppBar(title: const Text('Login')), body: Column(children: [TextField(controller: _email, decoration: const InputDecoration(labelText: 'Email')), TextField(controller: _password, obscureText: true), if (state is AuthFailure) Text(state.message), ElevatedButton(onPressed: state is AuthLoading ? null : () => context.read<AuthBloc>().add(LoginRequested(email: _email.text, password: _password.text)), child: const Text('Sign in'))…"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [
+         {
+          "callee": "BlocConsumer",
+          "typeArgs": [
+           "AuthBloc",
+           "AuthState"
+          ]
+         },
+         {
+          "callee": "context.read",
+          "typeArgs": [
+           "AuthBloc"
+          ]
+         }
+        ],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": [
+         "BlocConsumer",
+         "Scaffold",
+         "AppBar",
+         "Text",
+         "Column",
+         "TextField",
+         "InputDecoration",
+         "ElevatedButton",
+         "LoginRequested"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [],
+   "variables": [],
+   "functions": [],
+   "routes": []
+  },
+  {
+   "path": "lib/features/todos/data/datasources/todo_remote_data_source.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "package:dio/dio.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../../../../core/error/exceptions.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../models/todo_model.dart",
+     "prefix": null
+    }
+   ],
+   "parts": [],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "TodoRemoteDataSource",
+     "line": 6,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": null,
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": false,
+       "params": [
+        {
+         "name": "_dio",
+         "type": "",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 180,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      }
+     ],
+     "fields": [
+      {
+       "name": "_dio",
+       "type": "Dio",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      }
+     ],
+     "methods": [
+      {
+       "name": "fetchTodos",
+       "returnType": "Future<List<TodoModel>>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": true,
+       "annotations": [],
+       "params": [],
+       "body": {
+        "offset": 241,
+        "calls": [
+         {
+          "target": "_dio",
+          "method": "get",
+          "offset": 276,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         },
+         {
+          "target": "response.data!.map((e) => TodoModel.fromJson(e as Map<String, dynamic>))",
+          "method": "toList",
+          "offset": 322,
+          "region": "body",
+          "conditional": false,
+          "argCount": 0,
+          "namedArgs": []
+         },
+         {
+          "target": "response.data!",
+          "method": "map",
+          "offset": 322,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         },
+         {
+          "target": "TodoModel",
+          "method": "fromJson",
+          "offset": 348,
+          "region": "body",
+          "conditional": true,
+          "argCount": 1,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [],
+        "emits": [],
+        "returns": [
+         "response.data!.map((e) => TodoModel.fromJson(e as Map<String, dynamic>)).toList()"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [
+         {
+          "callee": "_dio.get",
+          "typeArgs": [
+           "List<dynamic>"
+          ]
+         }
+        ],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": [
+         "TodoModel.fromJson"
+        ]
+       }
+      },
+      {
+       "name": "createTodo",
+       "returnType": "Future<TodoModel>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": true,
+       "annotations": [],
+       "params": [
+        {
+         "name": "title",
+         "type": "String",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "body": {
+        "offset": 455,
+        "calls": [
+         {
+          "target": "_dio",
+          "method": "post",
+          "offset": 502,
+          "region": "try",
+          "conditional": false,
+          "argCount": 2,
+          "namedArgs": [
+           "data"
+          ]
+         },
+         {
+          "target": "TodoModel",
+          "method": "fromJson",
+          "offset": 582,
+          "region": "try",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [
+         "ServerException"
+        ],
+        "emits": [],
+        "returns": [
+         "TodoModel.fromJson(response.data!)"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [
+         {
+          "callee": "_dio.post",
+          "typeArgs": [
+           "Map<String, dynamic>"
+          ]
+         }
+        ],
+        "indexKeys": [],
+        "mapKeys": [
+         "title"
+        ],
+        "hasTry": true,
+        "catchCount": 1,
+        "catchThrows": true,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": [
+         "TodoModel.fromJson",
+         "ServerException"
+        ]
+       }
+      },
+      {
+       "name": "deleteTodo",
+       "returnType": "Future<void>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": true,
+       "annotations": [],
+       "params": [
+        {
+         "name": "id",
+         "type": "int",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "body": {
+        "offset": 757,
+        "calls": [
+         {
+          "target": "_dio",
+          "method": "delete",
+          "offset": 775,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [
+         {
+          "callee": "_dio.delete",
+          "typeArgs": [
+           "void"
+          ]
+         }
+        ],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [],
+   "variables": [],
+   "functions": [],
+   "routes": []
+  },
+  {
+   "path": "lib/features/todos/data/models/todo_model.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "package:json_annotation/json_annotation.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../../domain/entities/todo.dart",
+     "prefix": null
+    }
+   ],
+   "parts": [
+    "todo_model.g.dart"
+   ],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "TodoModel",
+     "line": 7,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": null,
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [
+      "JsonSerializable(fieldRename: FieldRename.snake)"
+     ],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": true,
+       "params": [
+        {
+         "name": "id",
+         "type": "",
+         "isNamed": true,
+         "isRequired": true,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        },
+        {
+         "name": "title",
+         "type": "",
+         "isNamed": true,
+         "isRequired": true,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        },
+        {
+         "name": "isDone",
+         "type": "",
+         "isNamed": true,
+         "isRequired": false,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": "false",
+         "annotations": []
+        },
+        {
+         "name": "createdAt",
+         "type": "",
+         "isNamed": true,
+         "isRequired": true,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        },
+        {
+         "name": "tags",
+         "type": "",
+         "isNamed": true,
+         "isRequired": false,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": "const []",
+         "annotations": []
+        },
+        {
+         "name": "priority",
+         "type": "",
+         "isNamed": true,
+         "isRequired": false,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": "TodoPriority.normal",
+         "annotations": []
+        },
+        {
+         "name": "note",
+         "type": "",
+         "isNamed": true,
+         "isRequired": false,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 401,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      },
+      {
+       "name": "fromJson",
+       "isFactory": true,
+       "isConst": false,
+       "params": [
+        {
+         "name": "json",
+         "type": "Map<String, dynamic>",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 460,
+        "calls": [],
+        "localCalls": [
+         "_$TodoModelFromJson"
+        ],
+        "emits": [],
+        "returns": [
+         "_$TodoModelFromJson(json)"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": [],
+        "jsonParam": "json"
+       },
+       "bodySource": "=> _$TodoModelFromJson(json);"
+      }
+     ],
+     "fields": [
+      {
+       "name": "id",
+       "type": "int",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      },
+      {
+       "name": "title",
+       "type": "String",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      },
+      {
+       "name": "isDone",
+       "type": "bool",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      },
+      {
+       "name": "createdAt",
+       "type": "DateTime",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      },
+      {
+       "name": "tags",
+       "type": "List<String>",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      },
+      {
+       "name": "priority",
+       "type": "TodoPriority",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      },
+      {
+       "name": "note",
+       "type": "String?",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": [
+        "JsonKey(name: 'description')"
+       ]
+      }
+     ],
+     "methods": [
+      {
+       "name": "toJson",
+       "returnType": "Map<String, dynamic>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [],
+       "params": [],
+       "body": {
+        "offset": 723,
+        "calls": [],
+        "localCalls": [
+         "_$TodoModelToJson"
+        ],
+        "emits": [],
+        "returns": [
+         "_$TodoModelToJson(this)"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      },
+      {
+       "name": "toEntity",
+       "returnType": "Todo",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [],
+       "params": [],
+       "body": {
+        "offset": 770,
+        "calls": [],
+        "localCalls": [
+         "Todo"
+        ],
+        "emits": [],
+        "returns": [
+         "Todo(id: id, title: title, isDone: isDone)"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": [
+         "Todo"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [
+    {
+     "name": "TodoPriority",
+     "line": 35,
+     "values": [
+      {
+       "name": "low",
+       "annotations": [
+        "JsonValue('low')"
+       ]
+      },
+      {
+       "name": "normal",
+       "annotations": [
+        "JsonValue('normal')"
+       ]
+      },
+      {
+       "name": "high",
+       "annotations": [
+        "JsonValue('high')"
+       ]
+      }
+     ]
+    }
+   ],
+   "variables": [],
+   "functions": [],
+   "routes": []
+  },
+  {
+   "path": "lib/features/todos/data/repositories/todo_repository_impl.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "../../domain/entities/todo.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../../domain/repositories/todo_repository.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../datasources/todo_remote_data_source.dart",
+     "prefix": null
+    }
+   ],
+   "parts": [],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "TodoRepositoryImpl",
+     "line": 5,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": null,
+     "mixins": [],
+     "interfaces": [
+      "TodoRepository"
+     ],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": false,
+       "params": [
+        {
+         "name": "_remote",
+         "type": "",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 241,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      }
+     ],
+     "fields": [
+      {
+       "name": "_remote",
+       "type": "TodoRemoteDataSource",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      }
+     ],
+     "methods": [
+      {
+       "name": "getTodos",
+       "returnType": "Future<List<Todo>>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": true,
+       "annotations": [
+        "override"
+       ],
+       "params": [],
+       "body": {
+        "offset": 327,
+        "calls": [
+         {
+          "target": "_remote",
+          "method": "fetchTodos",
+          "offset": 360,
+          "region": "body",
+          "conditional": false,
+          "argCount": 0,
+          "namedArgs": []
+         },
+         {
+          "target": "models.map((m) => m.toEntity())",
+          "method": "toList",
+          "offset": 393,
+          "region": "body",
+          "conditional": false,
+          "argCount": 0,
+          "namedArgs": []
+         },
+         {
+          "target": "models",
+          "method": "map",
+          "offset": 393,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         },
+         {
+          "target": "m",
+          "method": "toEntity",
+          "offset": 411,
+          "region": "body",
+          "conditional": true,
+          "argCount": 0,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [],
+        "emits": [],
+        "returns": [
+         "models.map((m) => m.toEntity()).toList()"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      },
+      {
+       "name": "addTodo",
+       "returnType": "Future<Todo>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": true,
+       "annotations": [
+        "override"
+       ],
+       "params": [
+        {
+         "name": "title",
+         "type": "String",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "body": {
+        "offset": 489,
+        "calls": [
+         {
+          "target": "_remote",
+          "method": "createTodo",
+          "offset": 521,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         },
+         {
+          "target": "model",
+          "method": "toEntity",
+          "offset": 559,
+          "region": "body",
+          "conditional": false,
+          "argCount": 0,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [],
+        "emits": [],
+        "returns": [
+         "model.toEntity()"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      },
+      {
+       "name": "deleteTodo",
+       "returnType": "Future<void>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [
+        "override"
+       ],
+       "params": [
+        {
+         "name": "id",
+         "type": "int",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "body": {
+        "offset": 628,
+        "calls": [
+         {
+          "target": "_remote",
+          "method": "deleteTodo",
+          "offset": 631,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [],
+        "emits": [],
+        "returns": [
+         "_remote.deleteTodo(id)"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [],
+   "variables": [],
+   "functions": [],
+   "routes": []
+  },
+  {
+   "path": "lib/features/todos/domain/entities/todo.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "package:equatable/equatable.dart",
+     "prefix": null
+    }
+   ],
+   "parts": [],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "Todo",
+     "line": 3,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": "Equatable",
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": true,
+       "params": [
+        {
+         "name": "id",
+         "type": "",
+         "isNamed": true,
+         "isRequired": true,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        },
+        {
+         "name": "title",
+         "type": "",
+         "isNamed": true,
+         "isRequired": true,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        },
+        {
+         "name": "isDone",
+         "type": "",
+         "isNamed": true,
+         "isRequired": false,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": "false",
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 149,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      }
+     ],
+     "fields": [
+      {
+       "name": "id",
+       "type": "int",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      },
+      {
+       "name": "title",
+       "type": "String",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      },
+      {
+       "name": "isDone",
+       "type": "bool",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      }
+     ],
+     "methods": [
+      {
+       "name": "props",
+       "returnType": "List<Object?>",
+       "isStatic": false,
+       "isGetter": true,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [
+        "override"
+       ],
+       "params": [],
+       "body": {
+        "offset": 250,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [
+         "[id, title, isDone]"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [],
+   "variables": [],
+   "functions": [],
+   "routes": []
+  },
+  {
+   "path": "lib/features/todos/domain/repositories/todo_repository.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "../entities/todo.dart",
+     "prefix": null
+    }
+   ],
+   "parts": [],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "TodoRepository",
+     "line": 3,
+     "isAbstract": true,
+     "isSealed": false,
+     "superclass": null,
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [],
+     "fields": [],
+     "methods": [
+      {
+       "name": "getTodos",
+       "returnType": "Future<List<Todo>>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": true,
+       "isAsync": false,
+       "annotations": [],
+       "params": [],
+       "body": {
+        "offset": 96,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      },
+      {
+       "name": "addTodo",
+       "returnType": "Future<Todo>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": true,
+       "isAsync": false,
+       "annotations": [],
+       "params": [
+        {
+         "name": "title",
+         "type": "String",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "body": {
+        "offset": 134,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      },
+      {
+       "name": "deleteTodo",
+       "returnType": "Future<void>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": true,
+       "isAsync": false,
+       "annotations": [],
+       "params": [
+        {
+         "name": "id",
+         "type": "int",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "body": {
+        "offset": 169,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [],
+   "variables": [],
+   "functions": [],
+   "routes": []
+  },
+  {
+   "path": "lib/features/todos/presentation/cubit/todos_cubit.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "package:equatable/equatable.dart",
+     "prefix": null
+    },
+    {
+     "uri": "package:flutter_bloc/flutter_bloc.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../../domain/entities/todo.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../../domain/repositories/todo_repository.dart",
+     "prefix": null
+    }
+   ],
+   "parts": [
+    "todos_state.dart"
+   ],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "TodosCubit",
+     "line": 9,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": "Cubit<TodosState>",
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": false,
+       "params": [
+        {
+         "name": "_repository",
+         "type": "",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [
+        "const TodosState()"
+       ],
+       "redirectsTo": null,
+       "body": {
+        "offset": 322,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      }
+     ],
+     "fields": [
+      {
+       "name": "_repository",
+       "type": "TodoRepository",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      }
+     ],
+     "methods": [
+      {
+       "name": "load",
+       "returnType": "Future<void>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": true,
+       "annotations": [],
+       "params": [],
+       "body": {
+        "offset": 384,
+        "calls": [
+         {
+          "target": "state",
+          "method": "copyWith",
+          "offset": 401,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": [
+           "status"
+          ]
+         },
+         {
+          "target": "_repository",
+          "method": "getTodos",
+          "offset": 483,
+          "region": "try",
+          "conditional": false,
+          "argCount": 0,
+          "namedArgs": []
+         },
+         {
+          "target": "state",
+          "method": "copyWith",
+          "offset": 518,
+          "region": "try",
+          "conditional": false,
+          "argCount": 2,
+          "namedArgs": [
+           "status",
+           "todos"
+          ]
+         },
+         {
+          "target": "state",
+          "method": "copyWith",
+          "offset": 607,
+          "region": "catch",
+          "conditional": false,
+          "argCount": 2,
+          "namedArgs": [
+           "status",
+           "error"
+          ]
+         },
+         {
+          "target": "e",
+          "method": "toString",
+          "offset": 658,
+          "region": "catch",
+          "conditional": false,
+          "argCount": 0,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [],
+        "emits": [
+         {
+          "source": "state.copyWith(status: TodosStatus.loading)",
+          "offset": 396,
+          "region": "body",
+          "conditional": false,
+          "constructed": []
+         },
+         {
+          "source": "state.copyWith(status: TodosStatus.success, todos: todos)",
+          "offset": 513,
+          "region": "try",
+          "conditional": false,
+          "constructed": []
+         },
+         {
+          "source": "state.copyWith(status: TodosStatus.failure, error: e.toString())",
+          "offset": 602,
+          "region": "catch",
+          "conditional": false,
+          "constructed": []
+         }
+        ],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": true,
+        "catchCount": 1,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      },
+      {
+       "name": "add",
+       "returnType": "Future<void>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": true,
+       "annotations": [],
+       "params": [
+        {
+         "name": "title",
+         "type": "String",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "body": {
+        "offset": 718,
+        "calls": [
+         {
+          "target": "_repository",
+          "method": "addTodo",
+          "offset": 749,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         },
+         {
+          "target": "state",
+          "method": "copyWith",
+          "offset": 786,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": [
+           "todos"
+          ]
+         }
+        ],
+        "localCalls": [],
+        "emits": [
+         {
+          "source": "state.copyWith(todos: [...state.todos, todo])",
+          "offset": 781,
+          "region": "body",
+          "conditional": false,
+          "constructed": []
+         }
+        ],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      },
+      {
+       "name": "remove",
+       "returnType": "Future<void>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": true,
+       "annotations": [],
+       "params": [
+        {
+         "name": "id",
+         "type": "int",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "body": {
+        "offset": 869,
+        "calls": [
+         {
+          "target": "_repository",
+          "method": "deleteTodo",
+          "offset": 887,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         },
+         {
+          "target": "state",
+          "method": "copyWith",
+          "offset": 924,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": [
+           "todos"
+          ]
+         },
+         {
+          "target": "state.todos.where((t) => t.id != id)",
+          "method": "toList",
+          "offset": 946,
+          "region": "body",
+          "conditional": false,
+          "argCount": 0,
+          "namedArgs": []
+         },
+         {
+          "target": "state.todos",
+          "method": "where",
+          "offset": 946,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [],
+        "emits": [
+         {
+          "source": "state.copyWith(todos: state.todos.where((t) => t.id != id).toList())",
+          "offset": 919,
+          "region": "body",
+          "conditional": false,
+          "constructed": []
+         }
+        ],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [],
+   "variables": [],
+   "functions": [],
+   "routes": []
+  },
+  {
+   "path": "lib/features/todos/presentation/cubit/todos_state.dart",
+   "diagnostics": 0,
+   "imports": [],
+   "parts": [],
+   "isPart": true,
+   "classes": [
+    {
+     "name": "TodosState",
+     "line": 5,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": "Equatable",
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": true,
+       "params": [
+        {
+         "name": "status",
+         "type": "",
+         "isNamed": true,
+         "isRequired": false,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": "TodosStatus.initial",
+         "annotations": []
+        },
+        {
+         "name": "todos",
+         "type": "",
+         "isNamed": true,
+         "isRequired": false,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": "const []",
+         "annotations": []
+        },
+        {
+         "name": "error",
+         "type": "",
+         "isNamed": true,
+         "isRequired": false,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 213,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      }
+     ],
+     "fields": [
+      {
+       "name": "status",
+       "type": "TodosStatus",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      },
+      {
+       "name": "todos",
+       "type": "List<Todo>",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      },
+      {
+       "name": "error",
+       "type": "String?",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      }
+     ],
+     "methods": [
+      {
+       "name": "copyWith",
+       "returnType": "TodosState",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [],
+       "params": [
+        {
+         "name": "status",
+         "type": "TodosStatus?",
+         "isNamed": true,
+         "isRequired": false,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        },
+        {
+         "name": "todos",
+         "type": "List<Todo>?",
+         "isNamed": true,
+         "isRequired": false,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        },
+        {
+         "name": "error",
+         "type": "String?",
+         "isNamed": true,
+         "isRequired": false,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "body": {
+        "offset": 373,
+        "calls": [],
+        "localCalls": [
+         "TodosState"
+        ],
+        "emits": [],
+        "returns": [
+         "TodosState(status: status ?? this.status, todos: todos ?? this.todos, error: error ?? this.error)"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": [
+         "TodosState"
+        ]
+       }
+      },
+      {
+       "name": "props",
+       "returnType": "List<Object?>",
+       "isStatic": false,
+       "isGetter": true,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [
+        "override"
+       ],
+       "params": [],
+       "body": {
+        "offset": 528,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [
+         "[status, todos, error]"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [
+    {
+     "name": "TodosStatus",
+     "line": 3,
+     "values": [
+      {
+       "name": "initial",
+       "annotations": []
+      },
+      {
+       "name": "loading",
+       "annotations": []
+      },
+      {
+       "name": "success",
+       "annotations": []
+      },
+      {
+       "name": "failure",
+       "annotations": []
+      }
+     ]
+    }
+   ],
+   "variables": [],
+   "functions": [],
+   "routes": []
+  },
+  {
+   "path": "lib/features/todos/presentation/pages/todo_detail_page.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "package:flutter/material.dart",
+     "prefix": null
+    }
+   ],
+   "parts": [],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "TodoDetailPage",
+     "line": 3,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": "StatelessWidget",
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": true,
+       "params": [
+        {
+         "name": "key",
+         "type": "",
+         "isNamed": true,
+         "isRequired": false,
+         "isFieldFormal": false,
+         "isSuperFormal": true,
+         "defaultValue": null,
+         "annotations": []
+        },
+        {
+         "name": "id",
+         "type": "",
+         "isNamed": true,
+         "isRequired": true,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 141,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      }
+     ],
+     "fields": [
+      {
+       "name": "id",
+       "type": "String",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      }
+     ],
+     "methods": [
+      {
+       "name": "build",
+       "returnType": "Widget",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [
+        "override"
+       ],
+       "params": [
+        {
+         "name": "context",
+         "type": "BuildContext",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "body": {
+        "offset": 213,
+        "calls": [],
+        "localCalls": [
+         "Scaffold",
+         "AppBar",
+         "Text",
+         "Text"
+        ],
+        "emits": [],
+        "returns": [
+         "Scaffold(appBar: AppBar(title: Text('Todo $id')), body: const Center(child: Text('Details')))"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": [
+         "Scaffold",
+         "AppBar",
+         "Text",
+         "Center"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [],
+   "variables": [],
+   "functions": [],
+   "routes": []
+  },
+  {
+   "path": "lib/features/todos/presentation/pages/todos_page.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "package:flutter/material.dart",
+     "prefix": null
+    },
+    {
+     "uri": "package:flutter_bloc/flutter_bloc.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../../../../core/di/injection.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../cubit/todos_cubit.dart",
+     "prefix": null
+    }
+   ],
+   "parts": [],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "TodosPage",
+     "line": 7,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": "StatelessWidget",
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": true,
+       "params": [
+        {
+         "name": "key",
+         "type": "",
+         "isNamed": true,
+         "isRequired": false,
+         "isFieldFormal": false,
+         "isSuperFormal": true,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 244,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      }
+     ],
+     "fields": [],
+     "methods": [
+      {
+       "name": "build",
+       "returnType": "Widget",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [
+        "override"
+       ],
+       "params": [
+        {
+         "name": "context",
+         "type": "BuildContext",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "body": {
+        "offset": 296,
+        "calls": [],
+        "localCalls": [
+         "BlocProvider",
+         "getIt",
+         "load"
+        ],
+        "emits": [],
+        "returns": [
+         "BlocProvider(create: (_) => getIt<TodosCubit>()..load(), child: const TodosView())"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [
+         {
+          "callee": "getIt",
+          "typeArgs": [
+           "TodosCubit"
+          ]
+         }
+        ],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": [
+         "BlocProvider",
+         "TodosView"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "TodosView",
+     "line": 19,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": "StatelessWidget",
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": true,
+       "params": [
+        {
+         "name": "key",
+         "type": "",
+         "isNamed": true,
+         "isRequired": false,
+         "isFieldFormal": false,
+         "isSuperFormal": true,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 491,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      }
+     ],
+     "fields": [],
+     "methods": [
+      {
+       "name": "build",
+       "returnType": "Widget",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [
+        "override"
+       ],
+       "params": [
+        {
+         "name": "context",
+         "type": "BuildContext",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "body": {
+        "offset": 543,
+        "calls": [
+         {
+          "target": "context.read<TodosCubit>()",
+          "method": "add",
+          "offset": 1274,
+          "region": "body",
+          "conditional": true,
+          "argCount": 1,
+          "namedArgs": []
+         },
+         {
+          "target": "context",
+          "method": "read",
+          "offset": 1274,
+          "region": "body",
+          "conditional": true,
+          "argCount": 0,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [
+         "Scaffold",
+         "AppBar",
+         "BlocBuilder",
+         "CircularProgressIndicator",
+         "Center",
+         "Text",
+         "ListView",
+         "ListTile",
+         "Text",
+         "FloatingActionButton"
+        ],
+        "emits": [],
+        "returns": [
+         "Scaffold(appBar: AppBar(title: const Text('Todos')), body: BlocBuilder<TodosCubit, TodosState>(builder: (context, state) {switch (state.status) {case TodosStatus.initial:  case TodosStatus.loading: return const Center(child: CircularProgressIndicator()); case TodosStatus.failure: return Center(child: Text(state.error ?? 'Error')); case TodosStatus.success: return ListView(children: [for (final todo in state.todos) ListTile(title: Text(todo.title))]);}}), floatingActionButton: FloatingActionButton(onPressed: () => context.read<TodosCubit>().add('New todo'), child: const Icon(Icons.add)))"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [
+         {
+          "callee": "BlocBuilder",
+          "typeArgs": [
+           "TodosCubit",
+           "TodosState"
+          ]
+         },
+         {
+          "callee": "context.read",
+          "typeArgs": [
+           "TodosCubit"
+          ]
+         }
+        ],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": [
+         "Scaffold",
+         "AppBar",
+         "Text",
+         "BlocBuilder",
+         "Center",
+         "CircularProgressIndicator",
+         "ListView",
+         "ListTile",
+         "FloatingActionButton",
+         "Icon"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [],
+   "variables": [],
+   "functions": [],
+   "routes": []
+  },
+  {
+   "path": "lib/main.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "package:flutter/material.dart",
+     "prefix": null
+    },
+    {
+     "uri": "package:flutter_bloc/flutter_bloc.dart",
+     "prefix": null
+    },
+    {
+     "uri": "core/di/injection.dart",
+     "prefix": null
+    },
+    {
+     "uri": "core/router/app_router.dart",
+     "prefix": null
+    },
+    {
+     "uri": "features/auth/presentation/bloc/auth_bloc.dart",
+     "prefix": null
+    }
+   ],
+   "parts": [],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "App",
+     "line": 13,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": "StatelessWidget",
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": true,
+       "params": [
+        {
+         "name": "key",
+         "type": "",
+         "isNamed": true,
+         "isRequired": false,
+         "isFieldFormal": false,
+         "isSuperFormal": true,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 346,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      }
+     ],
+     "fields": [],
+     "methods": [
+      {
+       "name": "build",
+       "returnType": "Widget",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [
+        "override"
+       ],
+       "params": [
+        {
+         "name": "context",
+         "type": "BuildContext",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "body": {
+        "offset": 398,
+        "calls": [
+         {
+          "target": "MaterialApp",
+          "method": "router",
+          "offset": 478,
+          "region": "body",
+          "conditional": false,
+          "argCount": 2,
+          "namedArgs": [
+           "title",
+           "routerConfig"
+          ]
+         }
+        ],
+        "localCalls": [
+         "BlocProvider",
+         "getIt"
+        ],
+        "emits": [],
+        "returns": [
+         "BlocProvider(create: (_) => getIt<AuthBloc>(), child: MaterialApp.router(title: 'Todos', routerConfig: appRouter))"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [
+         {
+          "callee": "getIt",
+          "typeArgs": [
+           "AuthBloc"
+          ]
+         }
+        ],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": [
+         "BlocProvider",
+         "MaterialApp.router"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [],
+   "variables": [],
+   "functions": [
+    {
+     "name": "main",
+     "line": 8,
+     "returnType": "void",
+     "annotations": [],
+     "params": []
+    }
+   ],
+   "routes": []
+  }
+ ]
+}

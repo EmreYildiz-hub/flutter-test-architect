@@ -1,0 +1,1439 @@
+{
+ "version": 1,
+ "files": [
+  {
+   "path": "lib/core/services/api_client.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "dart:convert",
+     "prefix": null
+    },
+    {
+     "uri": "package:http/http.dart",
+     "prefix": "http"
+    }
+   ],
+   "parts": [],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "ApiException",
+     "line": 5,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": null,
+     "mixins": [],
+     "interfaces": [
+      "Exception"
+     ],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": false,
+       "params": [
+        {
+         "name": "statusCode",
+         "type": "",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 139,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      }
+     ],
+     "fields": [
+      {
+       "name": "statusCode",
+       "type": "int",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      }
+     ],
+     "methods": []
+    },
+    {
+     "name": "ApiClient",
+     "line": 11,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": null,
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": false,
+       "params": [
+        {
+         "name": "client",
+         "type": "",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        },
+        {
+         "name": "baseUrl",
+         "type": "",
+         "isNamed": true,
+         "isRequired": false,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": "'https://api.example.com'",
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 255,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      }
+     ],
+     "fields": [
+      {
+       "name": "client",
+       "type": "http.Client",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      },
+      {
+       "name": "baseUrl",
+       "type": "String",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      }
+     ],
+     "methods": [
+      {
+       "name": "getJson",
+       "returnType": "Future<dynamic>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": true,
+       "annotations": [],
+       "params": [
+        {
+         "name": "path",
+         "type": "String",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "body": {
+        "offset": 350,
+        "calls": [
+         {
+          "target": "client",
+          "method": "get",
+          "offset": 385,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         },
+         {
+          "target": "Uri",
+          "method": "parse",
+          "offset": 396,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [
+         "ApiException",
+         "jsonDecode"
+        ],
+        "emits": [],
+        "returns": [
+         "jsonDecode(response.body)"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": true,
+        "checksStatusCode": true,
+        "constructed": [
+         "Uri.parse",
+         "ApiException"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [],
+   "variables": [],
+   "functions": [],
+   "routes": []
+  },
+  {
+   "path": "lib/features/cart/cart_notifier.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "package:flutter/foundation.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../catalog/book.dart",
+     "prefix": null
+    }
+   ],
+   "parts": [],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "CartNotifier",
+     "line": 5,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": null,
+     "mixins": [
+      "ChangeNotifier"
+     ],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [],
+     "fields": [
+      {
+       "name": "_items",
+       "type": "List<Book>",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": "[]",
+       "annotations": []
+      }
+     ],
+     "methods": [
+      {
+       "name": "items",
+       "returnType": "List<Book>",
+       "isStatic": false,
+       "isGetter": true,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [],
+       "params": [],
+       "body": {
+        "offset": 172,
+        "calls": [
+         {
+          "target": "List",
+          "method": "unmodifiable",
+          "offset": 175,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [],
+        "emits": [],
+        "returns": [
+         "List.unmodifiable(_items)"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": [
+         "List.unmodifiable"
+        ]
+       }
+      },
+      {
+       "name": "total",
+       "returnType": "double",
+       "isStatic": false,
+       "isGetter": true,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [],
+       "params": [],
+       "body": {
+        "offset": 222,
+        "calls": [
+         {
+          "target": "_items",
+          "method": "fold",
+          "offset": 225,
+          "region": "body",
+          "conditional": false,
+          "argCount": 2,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [],
+        "emits": [],
+        "returns": [
+         "_items.fold(0, (sum, b) => sum + b.price)"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      },
+      {
+       "name": "add",
+       "returnType": "void",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [],
+       "params": [
+        {
+         "name": "book",
+         "type": "Book",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "body": {
+        "offset": 291,
+        "calls": [
+         {
+          "target": "_items",
+          "method": "add",
+          "offset": 297,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [
+         "notifyListeners"
+        ],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      },
+      {
+       "name": "clear",
+       "returnType": "void",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [],
+       "params": [],
+       "body": {
+        "offset": 358,
+        "calls": [
+         {
+          "target": "_items",
+          "method": "clear",
+          "offset": 364,
+          "region": "body",
+          "conditional": false,
+          "argCount": 0,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [
+         "notifyListeners"
+        ],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [],
+   "variables": [],
+   "functions": [],
+   "routes": []
+  },
+  {
+   "path": "lib/features/catalog/book.dart",
+   "diagnostics": 0,
+   "imports": [],
+   "parts": [],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "Book",
+     "line": 1,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": null,
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": false,
+       "params": [
+        {
+         "name": "isbn",
+         "type": "",
+         "isNamed": true,
+         "isRequired": true,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        },
+        {
+         "name": "title",
+         "type": "",
+         "isNamed": true,
+         "isRequired": true,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        },
+        {
+         "name": "authors",
+         "type": "",
+         "isNamed": true,
+         "isRequired": true,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        },
+        {
+         "name": "price",
+         "type": "",
+         "isNamed": true,
+         "isRequired": true,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        },
+        {
+         "name": "publishedAt",
+         "type": "",
+         "isNamed": true,
+         "isRequired": false,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 124,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      },
+      {
+       "name": "fromJson",
+       "isFactory": true,
+       "isConst": false,
+       "params": [
+        {
+         "name": "json",
+         "type": "Map<String, dynamic>",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 178,
+        "calls": [
+         {
+          "target": "(json['authors'] as List<dynamic>)",
+          "method": "cast",
+          "offset": 282,
+          "region": "body",
+          "conditional": false,
+          "argCount": 0,
+          "namedArgs": []
+         },
+         {
+          "target": "(json['price'] as num)",
+          "method": "toDouble",
+          "offset": 348,
+          "region": "body",
+          "conditional": false,
+          "argCount": 0,
+          "namedArgs": []
+         },
+         {
+          "target": "DateTime",
+          "method": "parse",
+          "offset": 442,
+          "region": "body",
+          "conditional": true,
+          "argCount": 1,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [
+         "Book"
+        ],
+        "emits": [],
+        "returns": [
+         "Book(isbn: json['isbn'] as String, title: json['title'] as String, authors: (json['authors'] as List<dynamic>).cast<String>(), price: (json['price'] as num).toDouble(), publishedAt: json['published_at'] == null ? null : DateTime.parse(json['published_at'] as String))"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [
+         {
+          "callee": "(json['authors'] as List<dynamic>).cast",
+          "typeArgs": [
+           "String"
+          ]
+         }
+        ],
+        "indexKeys": [
+         {
+          "target": "json",
+          "key": "isbn",
+          "cast": "String",
+          "arg": "isbn",
+          "argSource": "json['isbn'] as String"
+         },
+         {
+          "target": "json",
+          "key": "title",
+          "cast": "String",
+          "arg": "title",
+          "argSource": "json['title'] as String"
+         },
+         {
+          "target": "json",
+          "key": "authors",
+          "cast": "List<dynamic>",
+          "arg": "authors",
+          "argSource": "(json['authors'] as List<dynamic>).cast<String>()"
+         },
+         {
+          "target": "json",
+          "key": "price",
+          "cast": "num",
+          "arg": "price",
+          "argSource": "(json['price'] as num).toDouble()"
+         },
+         {
+          "target": "json",
+          "key": "published_at",
+          "cast": null,
+          "arg": "publishedAt",
+          "argSource": "json['published_at'] == null ? null : DateTime.parse(json['published_at'] as String)"
+         },
+         {
+          "target": "json",
+          "key": "published_at",
+          "cast": "String",
+          "arg": "publishedAt",
+          "argSource": "json['published_at'] == null ? null : DateTime.parse(json['published_at'] as String)"
+         }
+        ],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": [
+         "Book",
+         "DateTime.parse"
+        ],
+        "jsonParam": "json"
+       },
+       "bodySource": "=> Book(isbn: json['isbn'] as String, title: json['title'] as String, authors: (json['authors'] as List<dynamic>).cast<String>(), price: (json['price'] as num).toDouble(), publishedAt: json['published_at'] == null ? null : DateTime.parse(json['published_at'] as String));"
+      }
+     ],
+     "fields": [
+      {
+       "name": "isbn",
+       "type": "String",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      },
+      {
+       "name": "title",
+       "type": "String",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      },
+      {
+       "name": "authors",
+       "type": "List<String>",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      },
+      {
+       "name": "price",
+       "type": "double",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      },
+      {
+       "name": "publishedAt",
+       "type": "DateTime?",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      }
+     ],
+     "methods": [
+      {
+       "name": "toJson",
+       "returnType": "Map<String, dynamic>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [],
+       "params": [],
+       "body": {
+        "offset": 659,
+        "calls": [
+         {
+          "target": "publishedAt",
+          "method": "toIso8601String",
+          "offset": 786,
+          "region": "body",
+          "conditional": false,
+          "argCount": 0,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [],
+        "emits": [],
+        "returns": [
+         "{'isbn' : isbn, 'title' : title, 'authors' : authors, 'price' : price, 'published_at' : publishedAt?.toIso8601String()}"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [
+         "isbn",
+         "title",
+         "authors",
+         "price",
+         "published_at"
+        ],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [],
+   "variables": [],
+   "functions": [],
+   "routes": []
+  },
+  {
+   "path": "lib/features/catalog/catalog_notifier.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "package:flutter/foundation.dart",
+     "prefix": null
+    },
+    {
+     "uri": "book.dart",
+     "prefix": null
+    },
+    {
+     "uri": "catalog_service.dart",
+     "prefix": null
+    }
+   ],
+   "parts": [],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "CatalogNotifier",
+     "line": 6,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": "ChangeNotifier",
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": false,
+       "params": [
+        {
+         "name": "_service",
+         "type": "",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 174,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      }
+     ],
+     "fields": [
+      {
+       "name": "_service",
+       "type": "CatalogService",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      },
+      {
+       "name": "books",
+       "type": "List<Book>",
+       "isStatic": false,
+       "isFinal": false,
+       "isLate": false,
+       "isConst": false,
+       "initializer": "[]",
+       "annotations": []
+      },
+      {
+       "name": "isLoading",
+       "type": "bool",
+       "isStatic": false,
+       "isFinal": false,
+       "isLate": false,
+       "isConst": false,
+       "initializer": "false",
+       "annotations": []
+      },
+      {
+       "name": "error",
+       "type": "String?",
+       "isStatic": false,
+       "isFinal": false,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      }
+     ],
+     "methods": [
+      {
+       "name": "load",
+       "returnType": "Future<void>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": true,
+       "annotations": [],
+       "params": [],
+       "body": {
+        "offset": 302,
+        "calls": [
+         {
+          "target": "_service",
+          "method": "fetchBooks",
+          "offset": 385,
+          "region": "try",
+          "conditional": false,
+          "argCount": 0,
+          "namedArgs": []
+         },
+         {
+          "target": "e",
+          "method": "toString",
+          "offset": 460,
+          "region": "catch",
+          "conditional": false,
+          "argCount": 0,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [
+         "notifyListeners",
+         "notifyListeners"
+        ],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": true,
+        "catchCount": 1,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [],
+   "variables": [],
+   "functions": [],
+   "routes": []
+  },
+  {
+   "path": "lib/features/catalog/catalog_page.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "package:flutter/material.dart",
+     "prefix": null
+    },
+    {
+     "uri": "package:provider/provider.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../cart/cart_notifier.dart",
+     "prefix": null
+    },
+    {
+     "uri": "catalog_notifier.dart",
+     "prefix": null
+    }
+   ],
+   "parts": [],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "CatalogPage",
+     "line": 7,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": "StatelessWidget",
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": true,
+       "params": [
+        {
+         "name": "key",
+         "type": "",
+         "isNamed": true,
+         "isRequired": false,
+         "isFieldFormal": false,
+         "isSuperFormal": true,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 228,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      }
+     ],
+     "fields": [],
+     "methods": [
+      {
+       "name": "build",
+       "returnType": "Widget",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [
+        "override"
+       ],
+       "params": [
+        {
+         "name": "context",
+         "type": "BuildContext",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "body": {
+        "offset": 280,
+        "calls": [
+         {
+          "target": "context",
+          "method": "watch",
+          "offset": 302,
+          "region": "body",
+          "conditional": false,
+          "argCount": 0,
+          "namedArgs": []
+         },
+         {
+          "target": "context",
+          "method": "watch",
+          "offset": 353,
+          "region": "body",
+          "conditional": false,
+          "argCount": 0,
+          "namedArgs": []
+         },
+         {
+          "target": "context.read<CartNotifier>()",
+          "method": "add",
+          "offset": 720,
+          "region": "body",
+          "conditional": true,
+          "argCount": 1,
+          "namedArgs": []
+         },
+         {
+          "target": "context",
+          "method": "read",
+          "offset": 720,
+          "region": "body",
+          "conditional": true,
+          "argCount": 0,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [
+         "Scaffold",
+         "AppBar",
+         "Text",
+         "CircularProgressIndicator",
+         "ListView",
+         "ListTile",
+         "Text"
+        ],
+        "emits": [],
+        "returns": [
+         "Scaffold(appBar: AppBar(title: Text('Books (${cart.items.length})')), body: catalog.isLoading ? const Center(child: CircularProgressIndicator()) : ListView(children: [for (final b in catalog.books) ListTile(title: Text(b.title), onTap: () => context.read<CartNotifier>().add(b))]))"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [
+         {
+          "callee": "context.watch",
+          "typeArgs": [
+           "CatalogNotifier"
+          ]
+         },
+         {
+          "callee": "context.watch",
+          "typeArgs": [
+           "CartNotifier"
+          ]
+         },
+         {
+          "callee": "context.read",
+          "typeArgs": [
+           "CartNotifier"
+          ]
+         }
+        ],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": [
+         "Scaffold",
+         "AppBar",
+         "Text",
+         "Center",
+         "CircularProgressIndicator",
+         "ListView",
+         "ListTile"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [],
+   "variables": [],
+   "functions": [],
+   "routes": []
+  },
+  {
+   "path": "lib/features/catalog/catalog_service.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "../../core/services/api_client.dart",
+     "prefix": null
+    },
+    {
+     "uri": "book.dart",
+     "prefix": null
+    }
+   ],
+   "parts": [],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "CatalogService",
+     "line": 4,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": null,
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": false,
+       "params": [
+        {
+         "name": "_api",
+         "type": "",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 117,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      }
+     ],
+     "fields": [
+      {
+       "name": "_api",
+       "type": "ApiClient",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      }
+     ],
+     "methods": [
+      {
+       "name": "fetchBooks",
+       "returnType": "Future<List<Book>>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": true,
+       "annotations": [],
+       "params": [],
+       "body": {
+        "offset": 179,
+        "calls": [
+         {
+          "target": "_api",
+          "method": "getJson",
+          "offset": 210,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         },
+         {
+          "target": "data.map((e) => Book.fromJson(e as Map<String, dynamic>))",
+          "method": "toList",
+          "offset": 262,
+          "region": "body",
+          "conditional": false,
+          "argCount": 0,
+          "namedArgs": []
+         },
+         {
+          "target": "data",
+          "method": "map",
+          "offset": 262,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         },
+         {
+          "target": "Book",
+          "method": "fromJson",
+          "offset": 278,
+          "region": "body",
+          "conditional": true,
+          "argCount": 1,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [],
+        "emits": [],
+        "returns": [
+         "data.map((e) => Book.fromJson(e as Map<String, dynamic>)).toList()"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": [
+         "Book.fromJson"
+        ]
+       }
+      },
+      {
+       "name": "fetchBook",
+       "returnType": "Future<Book>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": true,
+       "annotations": [],
+       "params": [
+        {
+         "name": "isbn",
+         "type": "String",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "body": {
+        "offset": 373,
+        "calls": [
+         {
+          "target": "_api",
+          "method": "getJson",
+          "offset": 404,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         },
+         {
+          "target": "Book",
+          "method": "fromJson",
+          "offset": 469,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [],
+        "emits": [],
+        "returns": [
+         "Book.fromJson(data)"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": [
+         "Book.fromJson"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [],
+   "variables": [],
+   "functions": [],
+   "routes": []
+  },
+  {
+   "path": "lib/main.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "package:flutter/material.dart",
+     "prefix": null
+    },
+    {
+     "uri": "package:http/http.dart",
+     "prefix": "http"
+    },
+    {
+     "uri": "package:provider/provider.dart",
+     "prefix": null
+    },
+    {
+     "uri": "core/services/api_client.dart",
+     "prefix": null
+    },
+    {
+     "uri": "features/cart/cart_notifier.dart",
+     "prefix": null
+    },
+    {
+     "uri": "features/catalog/catalog_notifier.dart",
+     "prefix": null
+    },
+    {
+     "uri": "features/catalog/catalog_page.dart",
+     "prefix": null
+    },
+    {
+     "uri": "features/catalog/catalog_service.dart",
+     "prefix": null
+    }
+   ],
+   "parts": [],
+   "isPart": false,
+   "classes": [],
+   "enums": [],
+   "variables": [],
+   "functions": [
+    {
+     "name": "main",
+     "line": 11,
+     "returnType": "void",
+     "annotations": [],
+     "params": []
+    }
+   ],
+   "routes": []
+  }
+ ]
+}

@@ -1,0 +1,1675 @@
+{
+ "version": 1,
+ "files": [
+  {
+   "path": "lib/main.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "package:flutter/material.dart",
+     "prefix": null
+    },
+    {
+     "uri": "package:flutter_riverpod/flutter_riverpod.dart",
+     "prefix": null
+    },
+    {
+     "uri": "screens/cart_screen.dart",
+     "prefix": null
+    },
+    {
+     "uri": "screens/products_screen.dart",
+     "prefix": null
+    }
+   ],
+   "parts": [],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "ShopApp",
+     "line": 9,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": "StatelessWidget",
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": true,
+       "params": [
+        {
+         "name": "key",
+         "type": "",
+         "isNamed": true,
+         "isRequired": false,
+         "isFieldFormal": false,
+         "isSuperFormal": true,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 304,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      }
+     ],
+     "fields": [],
+     "methods": [
+      {
+       "name": "build",
+       "returnType": "Widget",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [
+        "override"
+       ],
+       "params": [
+        {
+         "name": "context",
+         "type": "BuildContext",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "body": {
+        "offset": 356,
+        "calls": [],
+        "localCalls": [
+         "MaterialApp"
+        ],
+        "emits": [],
+        "returns": [
+         "MaterialApp(title: 'Shop', routes: {'/' : (_) => const ProductsScreen(), '/cart' : (_) => const CartScreen()})"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [
+         "/",
+         "/cart"
+        ],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": [
+         "MaterialApp",
+         "ProductsScreen",
+         "CartScreen"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [],
+   "variables": [],
+   "functions": [
+    {
+     "name": "main",
+     "line": 7,
+     "returnType": "void",
+     "annotations": [],
+     "params": []
+    }
+   ],
+   "routes": [
+    {
+     "kind": "named",
+     "line": 17,
+     "path": "/",
+     "name": null,
+     "widgets": [
+      "ProductsScreen"
+     ]
+    },
+    {
+     "kind": "named",
+     "line": 18,
+     "path": "/cart",
+     "name": null,
+     "widgets": [
+      "CartScreen"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "lib/models/cart_item.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "package:freezed_annotation/freezed_annotation.dart",
+     "prefix": null
+    },
+    {
+     "uri": "product.dart",
+     "prefix": null
+    }
+   ],
+   "parts": [
+    "cart_item.freezed.dart",
+    "cart_item.g.dart"
+   ],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "CartItem",
+     "line": 8,
+     "isAbstract": true,
+     "isSealed": false,
+     "superclass": null,
+     "mixins": [
+      "_$CartItem"
+     ],
+     "interfaces": [],
+     "annotations": [
+      "freezed"
+     ],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": true,
+       "isConst": true,
+       "params": [
+        {
+         "name": "product",
+         "type": "Product",
+         "isNamed": true,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        },
+        {
+         "name": "quantity",
+         "type": "int",
+         "isNamed": true,
+         "isRequired": false,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": [
+          "Default(1)"
+         ]
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": "_CartItem",
+       "body": {
+        "offset": 326,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      },
+      {
+       "name": "fromJson",
+       "isFactory": true,
+       "isConst": false,
+       "params": [
+        {
+         "name": "json",
+         "type": "Map<String, dynamic>",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 384,
+        "calls": [],
+        "localCalls": [
+         "_$CartItemFromJson"
+        ],
+        "emits": [],
+        "returns": [
+         "_$CartItemFromJson(json)"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": [],
+        "jsonParam": "json"
+       },
+       "bodySource": "=> _$CartItemFromJson(json);"
+      }
+     ],
+     "fields": [],
+     "methods": []
+    }
+   ],
+   "enums": [],
+   "variables": [],
+   "functions": [],
+   "routes": []
+  },
+  {
+   "path": "lib/models/product.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "package:freezed_annotation/freezed_annotation.dart",
+     "prefix": null
+    }
+   ],
+   "parts": [
+    "product.freezed.dart",
+    "product.g.dart"
+   ],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "Product",
+     "line": 6,
+     "isAbstract": true,
+     "isSealed": false,
+     "superclass": null,
+     "mixins": [
+      "_$Product"
+     ],
+     "interfaces": [],
+     "annotations": [
+      "freezed"
+     ],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": true,
+       "isConst": true,
+       "params": [
+        {
+         "name": "id",
+         "type": "String",
+         "isNamed": true,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        },
+        {
+         "name": "name",
+         "type": "String",
+         "isNamed": true,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        },
+        {
+         "name": "price",
+         "type": "double",
+         "isNamed": true,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        },
+        {
+         "name": "stock",
+         "type": "int",
+         "isNamed": true,
+         "isRequired": false,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": [
+          "Default(0)"
+         ]
+        },
+        {
+         "name": "imageUrl",
+         "type": "String?",
+         "isNamed": true,
+         "isRequired": false,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": [
+          "JsonKey(name: 'image_url')"
+         ]
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": "_Product",
+       "body": {
+        "offset": 359,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      },
+      {
+       "name": "fromJson",
+       "isFactory": true,
+       "isConst": false,
+       "params": [
+        {
+         "name": "json",
+         "type": "Map<String, dynamic>",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 416,
+        "calls": [],
+        "localCalls": [
+         "_$ProductFromJson"
+        ],
+        "emits": [],
+        "returns": [
+         "_$ProductFromJson(json)"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": [],
+        "jsonParam": "json"
+       },
+       "bodySource": "=> _$ProductFromJson(json);"
+      }
+     ],
+     "fields": [],
+     "methods": []
+    }
+   ],
+   "enums": [],
+   "variables": [],
+   "functions": [],
+   "routes": []
+  },
+  {
+   "path": "lib/providers/cart_notifier.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "package:flutter_riverpod/flutter_riverpod.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../models/cart_item.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../models/product.dart",
+     "prefix": null
+    }
+   ],
+   "parts": [],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "CartNotifier",
+     "line": 6,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": "Notifier<List<CartItem>>",
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [],
+     "fields": [],
+     "methods": [
+      {
+       "name": "build",
+       "returnType": "List<CartItem>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [
+        "override"
+       ],
+       "params": [],
+       "body": {
+        "offset": 218,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [
+         "const []"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      },
+      {
+       "name": "add",
+       "returnType": "void",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [],
+       "params": [
+        {
+         "name": "product",
+         "type": "Product",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "body": {
+        "offset": 260,
+        "calls": [
+         {
+          "target": "state",
+          "method": "indexWhere",
+          "offset": 280,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         },
+         {
+          "target": "item",
+          "method": "copyWith",
+          "offset": 518,
+          "region": "body",
+          "conditional": true,
+          "argCount": 1,
+          "namedArgs": [
+           "quantity"
+          ]
+         }
+        ],
+        "localCalls": [
+         "CartItem"
+        ],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": [
+         "CartItem"
+        ]
+       }
+      },
+      {
+       "name": "remove",
+       "returnType": "void",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [],
+       "params": [
+        {
+         "name": "productId",
+         "type": "String",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "body": {
+        "offset": 624,
+        "calls": [
+         {
+          "target": "state.where((i) => i.product.id != productId)",
+          "method": "toList",
+          "offset": 638,
+          "region": "body",
+          "conditional": false,
+          "argCount": 0,
+          "namedArgs": []
+         },
+         {
+          "target": "state",
+          "method": "where",
+          "offset": 638,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      },
+      {
+       "name": "clear",
+       "returnType": "void",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [],
+       "params": [],
+       "body": {
+        "offset": 714,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [
+         "state = const []"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [],
+   "variables": [
+    {
+     "name": "cartProvider",
+     "line": 29,
+     "type": null,
+     "initializer": "NotifierProvider<CartNotifier, List<CartItem>>(CartNotifier.new)",
+     "call": {
+      "callee": "NotifierProvider",
+      "typeArgs": [
+       "CartNotifier",
+       "List<CartItem>"
+      ],
+      "firstArg": "CartNotifier.new",
+      "constructed": [
+       "NotifierProvider"
+      ]
+     }
+    },
+    {
+     "name": "cartTotalProvider",
+     "line": 31,
+     "type": null,
+     "initializer": "Provider<double>((ref) {return ref.watch(cartProvider).fold(0, (sum, i) => sum + i.product.price * i.quantity);})",
+     "call": {
+      "callee": "Provider",
+      "typeArgs": [
+       "double"
+      ],
+      "firstArg": "(ref) {return ref.watch(cartProvider).fold(0, (sum, i) => sum + i.product.price * i.quantity);}",
+      "constructed": [
+       "Provider"
+      ]
+     }
+    }
+   ],
+   "functions": [],
+   "routes": []
+  },
+  {
+   "path": "lib/providers/products_notifier.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "package:flutter_riverpod/flutter_riverpod.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../models/product.dart",
+     "prefix": null
+    },
+    {
+     "uri": "repository_providers.dart",
+     "prefix": null
+    }
+   ],
+   "parts": [],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "ProductsNotifier",
+     "line": 6,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": "AsyncNotifier<List<Product>>",
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [],
+     "fields": [],
+     "methods": [
+      {
+       "name": "build",
+       "returnType": "Future<List<Product>>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [
+        "override"
+       ],
+       "params": [],
+       "body": {
+        "offset": 234,
+        "calls": [
+         {
+          "target": "ref.watch(productRepositoryProvider)",
+          "method": "fetchProducts",
+          "offset": 247,
+          "region": "body",
+          "conditional": false,
+          "argCount": 0,
+          "namedArgs": []
+         },
+         {
+          "target": "ref",
+          "method": "watch",
+          "offset": 247,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [],
+        "emits": [],
+        "returns": [
+         "ref.watch(productRepositoryProvider).fetchProducts()"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [
+         "productRepositoryProvider"
+        ],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       }
+      },
+      {
+       "name": "refresh",
+       "returnType": "Future<void>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": true,
+       "annotations": [],
+       "params": [],
+       "body": {
+        "offset": 331,
+        "calls": [
+         {
+          "target": "AsyncValue",
+          "method": "guard",
+          "offset": 391,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         },
+         {
+          "target": "ref.read(productRepositoryProvider)",
+          "method": "fetchProducts",
+          "offset": 414,
+          "region": "body",
+          "conditional": true,
+          "argCount": 0,
+          "namedArgs": []
+         },
+         {
+          "target": "ref",
+          "method": "read",
+          "offset": 414,
+          "region": "body",
+          "conditional": true,
+          "argCount": 1,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [
+         "productRepositoryProvider"
+        ],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": [
+         "AsyncLoading",
+         "AsyncValue.guard"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [],
+   "variables": [
+    {
+     "name": "productsProvider",
+     "line": 18,
+     "type": null,
+     "initializer": "AsyncNotifierProvider<ProductsNotifier, List<Product>>(ProductsNotifier.new)",
+     "call": {
+      "callee": "AsyncNotifierProvider",
+      "typeArgs": [
+       "ProductsNotifier",
+       "List<Product>"
+      ],
+      "firstArg": "ProductsNotifier.new",
+      "constructed": [
+       "AsyncNotifierProvider"
+      ]
+     }
+    }
+   ],
+   "functions": [],
+   "routes": []
+  },
+  {
+   "path": "lib/providers/repository_providers.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "package:flutter_riverpod/flutter_riverpod.dart",
+     "prefix": null
+    },
+    {
+     "uri": "package:http/http.dart",
+     "prefix": "http"
+    },
+    {
+     "uri": "../repositories/product_repository.dart",
+     "prefix": null
+    }
+   ],
+   "parts": [],
+   "isPart": false,
+   "classes": [],
+   "enums": [],
+   "variables": [
+    {
+     "name": "httpClientProvider",
+     "line": 6,
+     "type": null,
+     "initializer": "Provider<http.Client>((ref) => http.Client())",
+     "call": {
+      "callee": "Provider",
+      "typeArgs": [
+       "http.Client"
+      ],
+      "firstArg": "(ref) => http.Client()",
+      "constructed": [
+       "Provider"
+      ]
+     }
+    },
+    {
+     "name": "productRepositoryProvider",
+     "line": 8,
+     "type": null,
+     "initializer": "Provider<ProductRepository>((ref) => ProductRepository(ref.watch(httpClientProvider)))",
+     "call": {
+      "callee": "Provider",
+      "typeArgs": [
+       "ProductRepository"
+      ],
+      "firstArg": "(ref) => ProductRepository(ref.watch(httpClientProvider))",
+      "constructed": [
+       "Provider",
+       "ProductRepository"
+      ]
+     }
+    }
+   ],
+   "functions": [],
+   "routes": []
+  },
+  {
+   "path": "lib/repositories/product_repository.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "dart:async",
+     "prefix": null
+    },
+    {
+     "uri": "dart:convert",
+     "prefix": null
+    },
+    {
+     "uri": "package:http/http.dart",
+     "prefix": "http"
+    },
+    {
+     "uri": "../models/product.dart",
+     "prefix": null
+    }
+   ],
+   "parts": [],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "ProductRepository",
+     "line": 8,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": null,
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": false,
+       "params": [
+        {
+         "name": "_client",
+         "type": "",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        },
+        {
+         "name": "baseUrl",
+         "type": "",
+         "isNamed": true,
+         "isRequired": false,
+         "isFieldFormal": true,
+         "isSuperFormal": false,
+         "defaultValue": "'https://api.example.com'",
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 224,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      }
+     ],
+     "fields": [
+      {
+       "name": "_client",
+       "type": "http.Client",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      },
+      {
+       "name": "baseUrl",
+       "type": "String",
+       "isStatic": false,
+       "isFinal": true,
+       "isLate": false,
+       "isConst": false,
+       "initializer": null,
+       "annotations": []
+      }
+     ],
+     "methods": [
+      {
+       "name": "fetchProducts",
+       "returnType": "Future<List<Product>>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": true,
+       "annotations": [],
+       "params": [],
+       "body": {
+        "offset": 321,
+        "calls": [
+         {
+          "target": "_client.get(Uri.parse('$baseUrl/products'))",
+          "method": "timeout",
+          "offset": 356,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         },
+         {
+          "target": "_client",
+          "method": "get",
+          "offset": 356,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         },
+         {
+          "target": "Uri",
+          "method": "parse",
+          "offset": 377,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         },
+         {
+          "target": "http",
+          "method": "ClientException",
+          "offset": 506,
+          "region": "body",
+          "conditional": true,
+          "argCount": 1,
+          "namedArgs": []
+         },
+         {
+          "target": "(body['items'] as List<dynamic>).map((e) => Product.fromJson(e as Map<String, dynamic>))",
+          "method": "toList",
+          "offset": 644,
+          "region": "body",
+          "conditional": false,
+          "argCount": 0,
+          "namedArgs": []
+         },
+         {
+          "target": "(body['items'] as List<dynamic>)",
+          "method": "map",
+          "offset": 644,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         },
+         {
+          "target": "Product",
+          "method": "fromJson",
+          "offset": 697,
+          "region": "body",
+          "conditional": true,
+          "argCount": 1,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [
+         "jsonDecode"
+        ],
+        "emits": [],
+        "returns": [
+         "(body['items'] as List<dynamic>).map((e) => Product.fromJson(e as Map<String, dynamic>)).toList()"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [
+         {
+          "target": "body",
+          "key": "items",
+          "cast": "List<dynamic>",
+          "arg": null,
+          "argSource": null
+         }
+        ],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": true,
+        "checksStatusCode": true,
+        "constructed": [
+         "Uri.parse",
+         "Duration",
+         "Product.fromJson"
+        ]
+       }
+      },
+      {
+       "name": "findProduct",
+       "returnType": "Future<Product?>",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": true,
+       "annotations": [],
+       "params": [
+        {
+         "name": "id",
+         "type": "String",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "body": {
+        "offset": 808,
+        "calls": [
+         {
+          "target": "_client",
+          "method": "get",
+          "offset": 855,
+          "region": "try",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         },
+         {
+          "target": "Uri",
+          "method": "parse",
+          "offset": 867,
+          "region": "try",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         },
+         {
+          "target": "Product",
+          "method": "fromJson",
+          "offset": 986,
+          "region": "try",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [
+         "jsonDecode"
+        ],
+        "emits": [],
+        "returns": [
+         "null",
+         "Product.fromJson(jsonDecode(response.body) as Map<String, dynamic>)",
+         "null"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": true,
+        "catchCount": 1,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": true,
+        "constructed": [
+         "Uri.parse",
+         "Product.fromJson"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [],
+   "variables": [],
+   "functions": [],
+   "routes": []
+  },
+  {
+   "path": "lib/screens/cart_screen.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "package:flutter/material.dart",
+     "prefix": null
+    },
+    {
+     "uri": "package:flutter_riverpod/flutter_riverpod.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../providers/cart_notifier.dart",
+     "prefix": null
+    }
+   ],
+   "parts": [],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "CartScreen",
+     "line": 6,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": "ConsumerWidget",
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": true,
+       "params": [
+        {
+         "name": "key",
+         "type": "",
+         "isNamed": true,
+         "isRequired": false,
+         "isFieldFormal": false,
+         "isSuperFormal": true,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 214,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      }
+     ],
+     "fields": [],
+     "methods": [
+      {
+       "name": "build",
+       "returnType": "Widget",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [
+        "override"
+       ],
+       "params": [
+        {
+         "name": "context",
+         "type": "BuildContext",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        },
+        {
+         "name": "ref",
+         "type": "WidgetRef",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "body": {
+        "offset": 281,
+        "calls": [
+         {
+          "target": "ref",
+          "method": "watch",
+          "offset": 301,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         },
+         {
+          "target": "ref",
+          "method": "watch",
+          "offset": 344,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         },
+         {
+          "target": "total",
+          "method": "toStringAsFixed",
+          "offset": 708,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [
+         "Scaffold",
+         "AppBar",
+         "Column",
+         "Expanded",
+         "ListView",
+         "ListTile",
+         "Text",
+         "Text",
+         "Text"
+        ],
+        "emits": [],
+        "returns": [
+         "Scaffold(appBar: AppBar(title: const Text('Cart')), body: Column(children: [Expanded(child: ListView(children: [for (final i in items) ListTile(title: Text(i.product.name), trailing: Text('x${i.quantity}'))])), Text('Total: ${total.toStringAsFixed(2)}')]))"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [
+         "cartProvider",
+         "cartTotalProvider"
+        ],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": [
+         "Scaffold",
+         "AppBar",
+         "Text",
+         "Column",
+         "Expanded",
+         "ListView",
+         "ListTile"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [],
+   "variables": [],
+   "functions": [],
+   "routes": []
+  },
+  {
+   "path": "lib/screens/products_screen.dart",
+   "diagnostics": 0,
+   "imports": [
+    {
+     "uri": "package:flutter/material.dart",
+     "prefix": null
+    },
+    {
+     "uri": "package:flutter_riverpod/flutter_riverpod.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../providers/cart_notifier.dart",
+     "prefix": null
+    },
+    {
+     "uri": "../providers/products_notifier.dart",
+     "prefix": null
+    }
+   ],
+   "parts": [],
+   "isPart": false,
+   "classes": [
+    {
+     "name": "ProductsScreen",
+     "line": 7,
+     "isAbstract": false,
+     "isSealed": false,
+     "superclass": "ConsumerWidget",
+     "mixins": [],
+     "interfaces": [],
+     "annotations": [],
+     "constructors": [
+      {
+       "name": "",
+       "isFactory": false,
+       "isConst": true,
+       "params": [
+        {
+         "name": "key",
+         "type": "",
+         "isNamed": true,
+         "isRequired": false,
+         "isFieldFormal": false,
+         "isSuperFormal": true,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "superArgs": [],
+       "redirectsTo": null,
+       "body": {
+        "offset": 268,
+        "calls": [],
+        "localCalls": [],
+        "emits": [],
+        "returns": [],
+        "eventHandlers": [],
+        "providerRefs": [],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": []
+       },
+       "bodySource": ";"
+      }
+     ],
+     "fields": [],
+     "methods": [
+      {
+       "name": "build",
+       "returnType": "Widget",
+       "isStatic": false,
+       "isGetter": false,
+       "isSetter": false,
+       "isAbstract": false,
+       "isAsync": false,
+       "annotations": [
+        "override"
+       ],
+       "params": [
+        {
+         "name": "context",
+         "type": "BuildContext",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        },
+        {
+         "name": "ref",
+         "type": "WidgetRef",
+         "isNamed": false,
+         "isRequired": true,
+         "isFieldFormal": false,
+         "isSuperFormal": false,
+         "defaultValue": null,
+         "annotations": []
+        }
+       ],
+       "body": {
+        "offset": 335,
+        "calls": [
+         {
+          "target": "ref",
+          "method": "watch",
+          "offset": 358,
+          "region": "body",
+          "conditional": false,
+          "argCount": 1,
+          "namedArgs": []
+         },
+         {
+          "target": "Navigator.of(context)",
+          "method": "pushNamed",
+          "offset": 590,
+          "region": "body",
+          "conditional": true,
+          "argCount": 1,
+          "namedArgs": []
+         },
+         {
+          "target": "Navigator",
+          "method": "of",
+          "offset": 590,
+          "region": "body",
+          "conditional": true,
+          "argCount": 1,
+          "namedArgs": []
+         },
+         {
+          "target": "products",
+          "method": "when",
+          "offset": 677,
+          "region": "body",
+          "conditional": false,
+          "argCount": 3,
+          "namedArgs": [
+           "data",
+           "loading",
+           "error"
+          ]
+         },
+         {
+          "target": "p.price",
+          "method": "toStringAsFixed",
+          "offset": 876,
+          "region": "body",
+          "conditional": true,
+          "argCount": 1,
+          "namedArgs": []
+         },
+         {
+          "target": "ref.read(cartProvider.notifier)",
+          "method": "add",
+          "offset": 934,
+          "region": "body",
+          "conditional": true,
+          "argCount": 1,
+          "namedArgs": []
+         },
+         {
+          "target": "ref",
+          "method": "read",
+          "offset": 934,
+          "region": "body",
+          "conditional": true,
+          "argCount": 1,
+          "namedArgs": []
+         }
+        ],
+        "localCalls": [
+         "Scaffold",
+         "AppBar",
+         "IconButton",
+         "ListView",
+         "ListTile",
+         "Text",
+         "Text",
+         "CircularProgressIndicator",
+         "Center",
+         "Text"
+        ],
+        "emits": [],
+        "returns": [
+         "Scaffold(appBar: AppBar(title: const Text('Products'), actions: [IconButton(icon: const Icon(Icons.shopping_cart), onPressed: () => Navigator.of(context).pushNamed('/cart'))]), body: products.when(data: (items) => ListView(children: [for (final p in items) ListTile(title: Text(p.name), subtitle: Text(p.price.toStringAsFixed(2)), onTap: () => ref.read(cartProvider.notifier).add(p))]), loading: () => const Center(child: CircularProgressIndicator()), error: (e, _) => Center(child: Text('$e'))))"
+        ],
+        "eventHandlers": [],
+        "providerRefs": [
+         "productsProvider",
+         "cartProvider.notifier"
+        ],
+        "genericCalls": [],
+        "indexKeys": [],
+        "mapKeys": [],
+        "hasTry": false,
+        "catchCount": 0,
+        "catchThrows": false,
+        "throwsOutsideTry": false,
+        "checksStatusCode": false,
+        "constructed": [
+         "Scaffold",
+         "AppBar",
+         "Text",
+         "IconButton",
+         "Icon",
+         "Navigator.of",
+         "ListView",
+         "ListTile",
+         "Center",
+         "CircularProgressIndicator"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "enums": [],
+   "variables": [],
+   "functions": [],
+   "routes": []
+  }
+ ]
+}
