@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-03
+
+### Changed
+- Maintenance release.
+
 ## [0.1.0]
 
 ### Added
