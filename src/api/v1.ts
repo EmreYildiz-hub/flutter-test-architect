@@ -260,6 +260,8 @@ export function createApiV1(service: ProjectService, ready: Promise<void>): Flut
         const report = parseTestReport(result.stdout);
         service.log.appendLine(`api: flutter test ${files.join(' ')} → ${report.passed} passed, ${report.failed} failed (${seconds} s)`);
         const ok = report.ok && result.code === 0;
+        // Flutter reports real paths; the project may be open through a symbolic link.
+        const realRoot = await fs.realpath(root);
         return {
           ok,
           passed: report.passed,
@@ -268,7 +270,7 @@ export function createApiV1(service: ProjectService, ready: Promise<void>): Flut
           seconds,
           failures: report.failures.slice(0, MAX_FAILURES).map((f) => ({
             name: f.name,
-            file: path.isAbsolute(f.file) ? path.relative(root, f.file).split(path.sep).join('/') : f.file,
+            file: path.isAbsolute(f.file) ? path.relative(realRoot, f.file).split(path.sep).join('/') : f.file,
             message: f.message.slice(0, MAX_MESSAGE),
           })),
           ...(!ok && report.failed === 0 && { error: problem(result.stderr, report.finished, Date.now() - started >= TEST_TIME_LIMIT_MS) }),
