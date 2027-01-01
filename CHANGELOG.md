@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2027-01-01
+
 ### Added
 - Versioned API (`exports.v1`) for companion extensions: project and class lists, test generation and
   test runs with results. It never overwrites files and never opens a dialog.
