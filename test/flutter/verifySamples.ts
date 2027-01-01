@@ -57,10 +57,11 @@ async function main(): Promise<void> {
     const missing = missingDevPackages(map, tests);
     if (missing.length > 0) {
       console.log(`   adding dev_dependencies: ${missing.join(', ')}`);
-      const add = await run(sdk.flutter, ['pub', 'add', '--dev', ...missing], dir);
-      if (add.code !== 0) {
-        throw new Error(add.stderr || add.stdout);
-      }
+    }
+    // The copy has no resolved packages yet and the tests run with --no-pub.
+    const pub = await run(sdk.flutter, missing.length > 0 ? ['pub', 'add', '--dev', ...missing] : ['pub', 'get'], dir);
+    if (pub.code !== 0) {
+      throw new Error(pub.stderr || pub.stdout);
     }
     const result = await run(sdk.flutter, ['test', '--no-pub', '-r', 'expanded'], dir, 900_000);
     const summary = result.stdout.trim().split('\n').slice(-1)[0] ?? '';
