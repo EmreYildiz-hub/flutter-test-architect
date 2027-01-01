@@ -51,5 +51,12 @@
   "{0} already exists.": "{0} zaten var.",
   "{0} test files written.": "{0} test dosyası yazıldı.",
   "{0} tested": "{0} testli",
-  "\"{0}\" runs `flutter pub add --dev {1}` in {2}.\n\"{3}\" writes hand-written fakes and plain flutter_test tests instead.": "\"{0}\", {2} projesinde `flutter pub add --dev {1}` çalıştırır.\n\"{3}\" bunun yerine elle yazılmış fake'ler ve düz flutter_test testleri üretir."
+  "\"{0}\" runs `flutter pub add --dev {1}` in {2}.\n\"{3}\" writes hand-written fakes and plain flutter_test tests instead.": "\"{0}\", {2} projesinde `flutter pub add --dev {1}` çalıştırır.\n\"{3}\" bunun yerine elle yazılmış fake'ler ve düz flutter_test testleri üretir.",
+  "This Flutter project is not open any more.": "Bu Flutter projesi artık açık değil.",
+  "Another operation is still running in this project.": "Bu projede başka bir işlem hâlâ sürüyor.",
+  "This class is not in the project any more.": "Bu sınıf artık projede yok.",
+  "This class has no test yet.": "Bu sınıfın henüz testi yok.",
+  "The tests did not finish within 15 minutes.": "Testler 15 dakika içinde bitmedi.",
+  "No tests were run.": "Hiç test çalışmadı.",
+  "The test run stopped before it finished.": "Test çalışması tamamlanmadan durdu."
 }

@@ -1,10 +1,12 @@
 import * as vscode from 'vscode';
+import { createApiV1, type FlutterTestArchitectV1 } from './api/v1';
 import { registerCommands } from './vscode/commands';
 import { ProjectMapProvider } from './vscode/projectMapView';
 import { ProjectService } from './vscode/projectService';
 
-/** Returned from activate() so integration tests can look inside. */
+/** Companion extensions use `v1`; the other members are internal and exposed for integration tests. */
 export interface ExtensionApi {
+  readonly v1: FlutterTestArchitectV1;
   readonly service: ProjectService;
   readonly provider: ProjectMapProvider;
   readonly ready: Promise<void>;
@@ -37,7 +39,7 @@ export function activate(context: vscode.ExtensionContext): ExtensionApi {
     }),
   );
   const ready = service.refreshAll();
-  return { service, provider, ready };
+  return { v1: createApiV1(service, ready), service, provider, ready };
 }
 
 export function deactivate(): void {}

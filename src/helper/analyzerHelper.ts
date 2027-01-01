@@ -77,11 +77,14 @@ export interface RunResult {
 }
 
 export function run(command: string, args: readonly string[], cwd: string, timeoutMs = 300_000): Promise<RunResult> {
+  const shell = isWindows && /\.bat$/i.test(command);
+  // cmd.exe splits on spaces and runs `&`, so such paths have to be quoted.
+  const quote = (text: string): string => (shell && /[\s&()^|<>]/.test(text) ? `"${text}"` : text);
   return new Promise((resolve) => {
     execFile(
-      command,
-      [...args],
-      { cwd, timeout: timeoutMs, maxBuffer: 64 * 1024 * 1024, shell: isWindows && /\.bat$/i.test(command), env: { ...process.env, PUB_SUPPRESS_ANALYTICS: '1' } },
+      quote(command),
+      args.map(quote),
+      { cwd, timeout: timeoutMs, maxBuffer: 64 * 1024 * 1024, shell, env: { ...process.env, PUB_SUPPRESS_ANALYTICS: '1' } },
       (error, stdout, stderr) => {
         const code = error === null ? 0 : typeof error.code === 'number' ? error.code : 1;
         resolve({ stdout: String(stdout), stderr: String(stderr) + (error !== null && code !== 0 && stderr === '' ? error.message : ''), code });

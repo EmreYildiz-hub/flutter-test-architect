@@ -3,7 +3,7 @@ import { existsSync, promises as fs } from 'node:fs';
 import * as path from 'node:path';
 import * as vscode from 'vscode';
 import type { MapItem } from '../core/projectMap';
-import { defaultOptions, generateTest, missingDevPackages, type GenOptions, type GeneratedTest, type MockStyle } from '../generators';
+import { defaultOptions, generateTest, missingDevPackages, packageFreeOptions, type GenOptions, type GeneratedTest, type MockStyle } from '../generators';
 import { run } from '../helper/analyzerHelper';
 import { relativePath } from '../helper/projectLoader';
 import { itemsUnder, kindLabel, type Node, type ProjectMapProvider } from './projectMapView';
@@ -169,7 +169,7 @@ async function generateFor(service: ProjectService, targets: readonly Target[], 
       return;
     }
     if (choice === without) {
-      options = { mock: map.stack.testing.mocktail ? 'mocktail' : 'fakes', blocTest: map.stack.testing.blocTest };
+      options = packageFreeOptions(map);
       tests = targets.map((t) => generateTest(map, t.item, options));
       missing = missingDevPackages(map, tests);
     }
@@ -224,7 +224,7 @@ async function generateFor(service: ProjectService, targets: readonly Target[], 
   });
 }
 
-async function addDevPackages(service: ProjectService, root: string, packages: readonly string[]): Promise<void> {
+export async function addDevPackages(service: ProjectService, root: string, packages: readonly string[]): Promise<void> {
   const sdk = service.sdkOrThrow();
   await vscode.window.withProgress({ location: vscode.ProgressLocation.Notification, title: vscode.l10n.t('flutter pub add --dev {0}', packages.join(' ')) }, async () => {
     const result = await run(sdk.flutter, ['pub', 'add', '--dev', ...packages], root);

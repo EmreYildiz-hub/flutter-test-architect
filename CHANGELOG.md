@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Added
+- Versioned API (`exports.v1`) for companion extensions: project and class lists, test generation and
+  test runs with results. It never overwrites files and never opens a dialog.
+
+### Fixed
+- Windows: Flutter SDK and test paths with spaces are quoted when Flutter is started.
+
 ## [0.1.2] - 2026-12-03
 
 ### Changed

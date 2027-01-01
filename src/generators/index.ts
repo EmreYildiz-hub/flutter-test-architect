@@ -48,6 +48,11 @@ export function defaultOptions(map: ProjectMap, preferred: 'auto' | MockStyle = 
   return { mock, blocTest: map.stack.state.includes('bloc') };
 }
 
+/** Options that need no package the project lacks. */
+export function packageFreeOptions(map: ProjectMap): GenOptions {
+  return { mock: map.stack.testing.mocktail ? 'mocktail' : 'fakes', blocTest: map.stack.testing.blocTest };
+}
+
 /** Packages a set of generated tests needs that the project lacks. */
 export function missingDevPackages(map: ProjectMap, tests: readonly GeneratedTest[]): string[] {
   const needed = new Set(tests.flatMap((t) => t.devPackages));
